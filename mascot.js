@@ -108,7 +108,7 @@
   function start() {
     if (LS('mathu_off')) { footerLink(); return; }
     build(); watch(); footerLink();
-    const greet = () => { try { if (sessionStorage.getItem('mathu_greet')) return; sessionStorage.setItem('mathu_greet', '1'); } catch (e) {} if (!/build-your-dabba/.test(location.pathname)) { say(...T.greet, 5600); hop(); } else { say(...T.dabba, 4200); } };
+    const greet = () => { try { if (sessionStorage.getItem('mathu_greet')) return; sessionStorage.setItem('mathu_greet', '1'); } catch (e) {} if (!/build-your-dabba/.test(location.pathname)) { const g = window.Kitchen && Kitchen.greeting(new Date().getHours()); say(...(g ? [g.en, g.hi] : T.greet), 5600); hop(); } else { say(...T.dabba, 4200); } };
     const wait = () => { if (document.getElementById('intro')) return setTimeout(wait, 400); setTimeout(greet, 1800); };
     wait();
   }

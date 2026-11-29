@@ -22,6 +22,7 @@
     <script>document.documentElement.classList.add('js')</script>
     <link rel="stylesheet" href="fx.css">
     <link rel="stylesheet" href="anim.css">
+    <link rel="stylesheet" href="kitchen.css">
     <link rel="stylesheet" href="mascot.css">
     <link rel="stylesheet" href="jhola.css">
     <noscript><style>.env,#intro{display:none}.ink{clip-path:none}.reveal{opacity:1;transform:none}</style></noscript>
@@ -68,6 +69,7 @@
     <!-- Diya intro (shown once per visit; tap to skip) -->
     <div id="intro" role="dialog" aria-label="Welcome to Singhania's">
         <div class="intro-glow"></div>
+        <div class="intro-steam" aria-hidden="true"><i></i><i></i><i></i></div>
         <svg class="intro-diya" viewBox="0 0 120 90" aria-hidden="true">
             <path class="flame" d="M60 6c10 14 16 22 8 34-4 6-14 6-16 0-6-10 2-20 8-34z" fill="#FFB43A"/>
             <path class="flame" d="M60 22c5 8 8 12 4 19-2 3-7 3-8 0-3-6 1-11 4-19z" fill="#FFE6A0"/>
@@ -76,7 +78,7 @@
             <path d="M22 60c10 10 66 10 76 0" stroke="#C9AE74" stroke-width="2" fill="none"/>
         </svg>
         <div class="intro-title">Singhania's</div>
-        <p class="intro-sub">Ghar ka swaad, Maa ke haath se</p>
+        <p class="intro-sub">Maa ki rasoi mein aapka swagat hai</p>
         <button id="intro-skip" type="button">Skip ›</button>
     </div>
 
@@ -1297,5 +1299,6 @@
     <script src="mascot.js"></script>
     <script src="jhola.js"></script>
     <script src="extras.js"></script>
+    <script src="kitchen.js"></script>
 </body>
 </html>

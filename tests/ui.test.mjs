@@ -498,6 +498,33 @@ await test('Admin: sign in, change a price and stock, mark an order paid', async
   await api('/api/admin/stock/SWALI-R', 'POST', { qty: 25 }, true);
 });
 
+await test('Kitchen: greeting varies by hour and pairing never repeats cart items', async page => {
+  await page.goto(BASE + '/'); await page.waitForFunction(() => window.Kitchen);
+  const r = await page.evaluate(() => ({ a: Kitchen.greeting(8), b: Kitchen.greeting(20), p1: Kitchen.pairFor('swali', []), p2: Kitchen.pairFor('swali', ['chakli']), p3: Kitchen.pairFor('swali', ['swali', 'chakli', 'chivda']) }));
+  assert.notEqual(r.a.en, r.b.en); assert.ok(r.a.hi && r.b.hi);
+  assert.equal(r.p1, 'chakli'); assert.equal(r.p2, 'chivda'); assert.equal(r.p3, null);
+});
+await test('Kitchen: snack card leans toward the pointer (max 8deg)', async page => {
+  await page.goto(BASE + '/'); await page.waitForSelector('[data-crunch]');
+  const el = page.locator('[data-crunch]').first(); await el.scrollIntoViewIfNeeded();
+  const b = await el.boundingBox(); await page.mouse.move(b.x + b.width * .95, b.y + b.height * .5);
+  const t = await el.evaluate(e => e.style.transform); const m = t.match(/rotateY\((-?[\d.]+)deg/);
+  assert.ok(m && Math.abs(+m[1]) > 1 && Math.abs(+m[1]) <= 8, 'transform: ' + t);
+});
+await test('Kitchen: Mathu hints a pairing after add, tap scrolls to it', async page => {
+  await page.goto(BASE + '/'); await page.waitForSelector('[data-add="swali"]');
+  await page.click('[data-add="swali"]'); await page.waitForFunction(() => /Chakli/.test(document.querySelector('.m-msg')?.textContent || ''), null, { timeout: 8000 });
+  await page.click('.m-msg'); await page.waitForTimeout(1200);
+  const inView = await page.evaluate(() => { const r = document.querySelector('[data-add="chakli"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
+  assert.ok(inView, 'Chakli button not scrolled into view');
+});
+await test('Kitchen: intro shows once and skips on tap', async (page, ctx) => {
+  await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('seen_once')) { sessionStorage.removeItem('singhanias_intro'); sessionStorage.setItem('seen_once', '1'); } } catch (e) {} });
+  await page.goto(BASE + '/'); await page.waitForSelector('#intro', { timeout: 2000 });
+  await page.click('#intro-skip'); await page.waitForSelector('#intro', { state: 'detached', timeout: 2000 });
+  assert.equal(await page.evaluate(() => document.body.style.overflow), '');
+});
+
 await browser.close();
 const failed = results.filter(r => !r[0]).length;
 console.log(`\n${results.length - failed}/${results.length} UI tests passed`);

@@ -1,0 +1,9 @@
+/* Maa's Kitchen layer */
+.k-steam { position:absolute; left:50%; top:-8px; width:60px; margin-left:-30px; height:40px; pointer-events:none; display:flex; justify-content:space-around; transform:translateY(calc(var(--sy,0px) * -1)); }
+.k-steam i { width:6px; height:30px; border-radius:6px; background:linear-gradient(#fff0,#fffc,#fff0); filter:blur(3px); animation:ksteam 2.6s ease-in-out infinite; }
+.k-steam i:nth-child(2) { animation-delay:.8s; } .k-steam i:nth-child(3) { animation-delay:1.6s; }
+@keyframes ksteam { 0%{transform:translateY(8px) scaleX(1);opacity:0} 40%{opacity:.8} 100%{transform:translateY(-22px) scaleX(1.8);opacity:0} }
+.intro-steam { position:absolute; left:50%; top:calc(50% - 90px); width:90px; margin-left:-45px; display:flex; justify-content:space-around; z-index:1; pointer-events:none; }
+.intro-steam i { width:7px; height:34px; border-radius:7px; background:linear-gradient(#fff0,#ffe8c0aa,#fff0); filter:blur(3px); animation:ksteam 2.4s ease-in-out infinite; }
+.intro-steam i:nth-child(2) { animation-delay:.7s; } .intro-steam i:nth-child(3) { animation-delay:1.4s; }
+@media (prefers-reduced-motion: reduce) { .k-steam, .intro-steam { display:none; } }
