@@ -29,4 +29,6 @@
   .mathu *, .mathu-bubble { animation: none !important; transition: none !important; }
   .mathu-bubble { transform: none; }
 }
+/* On phones the mascot covered the text and buttons. */
+@media (max-width: 767px) { .mathu { display: none; } }
 @media print { .mathu { display: none; } }

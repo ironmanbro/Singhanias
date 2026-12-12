@@ -1,4 +1,5 @@
 import { Miniflare } from 'miniflare';
+import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { SCHEMA, seedStatements } from '../worker/src/bootstrap.js';
 
@@ -10,7 +11,7 @@ const OLD_ORDER_DABBAS = 'CREATE TABLE IF NOT EXISTS order_dabbas (order_id TEXT
 /** legacy: true builds the database the way the PREVIOUS version did (no discount columns, nothing seeded) to test self-upgrade. */
 export async function start({ legacy = false } = {}) {
   const mf = new Miniflare({
-    modules: true, scriptPath: new URL('../worker/src/index.js', import.meta.url).pathname, modulesRoot: new URL('../worker/src', import.meta.url).pathname, modulesRules: [{ type: 'ESModule', include: ['**/*.js'] }],
+    modules: true, scriptPath: fileURLToPath(new URL('../worker/src/index.js', import.meta.url)), modulesRoot: fileURLToPath(new URL('../worker/src', import.meta.url)), modulesRules: [{ type: 'ESModule', include: ['**/*.js'] }],
     compatibilityDate: '2025-01-01', d1Databases: { DB: 'test-db' },
     bindings: { ADMIN_TOKEN: ADMIN, WHATSAPP_NUMBER: '919320685055' }
   });

@@ -95,7 +95,7 @@
     },
     ambient(list) {
       if (reduced) return;
-      setInterval(() => { if (!document.hidden && parts.length < 40) add({ x: rnd(0, W), y: -20, vx: 0, vy: rnd(.6, 1.4), g: 0, drag: 1, life: 900, size: rnd(16, 26), type: 'emoji', emoji: pick(list), sway: .8 }); }, 1100);
+      setInterval(() => { if (innerWidth >= 768 && !document.hidden && parts.length < 40) add({ x: rnd(0, W), y: -20, vx: 0, vy: rnd(.6, 1.4), g: 0, drag: 1, life: 900, size: rnd(16, 26), type: 'emoji', emoji: pick(list), sway: .8 }); }, 1100);
     },
     bubble(x, y, text) {
       const b = document.createElement('div'); b.className = 'bubble'; b.textContent = text; b.style.left = x + 'px'; b.style.top = y + 'px';

@@ -14,6 +14,8 @@
     // The Worker creates its own tables and loads the starting catalogue on first request.
     { "binding": "DB", "database_name": "singhanias-db" }
   ],
+  // At most 5 order attempts per minute from one IP.
+  "ratelimits": [{ "name": "ORDER_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   "vars": { "WHATSAPP_NUMBER": "919320685055" }
   // Secret (never commit):  npx wrangler secret put ADMIN_TOKEN
 }

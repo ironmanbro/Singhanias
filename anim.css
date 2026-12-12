@@ -123,6 +123,9 @@ button:not(:disabled):active, .rip:active { scale: .97; }
 @keyframes sunPulse { 50% { transform: scale(1.12); opacity: 1; } }
 .dusk .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #FFF4D6; animation: twinkle 3.5s ease-in-out infinite; }
 
+/* Phones: less motion competing with the food. */
+@media (max-width: 767px) { .petal-float, .twinkle { display: none; } .kite { display: none; } }
+
 /* ---------- reduce motion: switch everything off ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }

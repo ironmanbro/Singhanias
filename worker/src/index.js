@@ -3,6 +3,7 @@ import { priceCart, validateCustomer, genOrderId, buildWhatsAppText, referenceUn
 import { ensureReady } from './bootstrap.js';
 
 const DEFAULT_SETTINGS = { dabba_enabled: true, min_packs: 3, max_packs: 6, low_stock_threshold: 5, reservation_hours: 12, dabba_tiers: [{ min_packs: 3, percent: 10 }, { min_packs: 6, percent: 15 }] };
+const MAX_PENDING_PER_PHONE = 3;
 const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: HEADERS });
 const nowISO = () => new Date().toISOString();
@@ -147,10 +148,14 @@ async function route(req, env) {
   }
 
   if (m === 'POST' && path === '/api/orders') {
+    // shortcut: per-IP limit plus per-phone cap; a botnet with fake numbers gets past both, add Turnstile then.
+    if (env.ORDER_LIMIT && !(await env.ORDER_LIMIT.limit({ key: req.headers.get('cf-connecting-ip') || 'local' })).success) throw new HttpError(429, 'too_many_orders');
     const body = await readJson(req);
     await expirePending(env);
     const cv = validateCustomer(body.customer);
     if (!cv.ok) throw new HttpError(422, 'invalid_customer', { fields: cv.errors });
+    const open = await env.DB.prepare(`SELECT COUNT(*) AS n FROM orders WHERE status = 'pending' AND json_extract(customer_json, '$.phone') = ?`).bind(cv.clean.phone).first();
+    if (open.n >= MAX_PENDING_PER_PHONE) throw new HttpError(429, 'too_many_orders');
     const cat = await loadCatalogue(env);
     const priced = priceCart(cat, body);
     if (!priced.ok) throw new HttpError(409, 'cart_invalid', { errors: priced.errors, quote: quoteView(priced) });

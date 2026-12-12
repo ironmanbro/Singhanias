@@ -181,7 +181,7 @@ test('16. A duplicate payment confirmation deducts stock only once', async () =>
 });
 test('17. Concurrent orders for the last units never oversell', async () => {
   await env.admin('/api/admin/stock/CHIWDA-R', { method: 'POST', body: { qty: 3 } });
-  const results = await Promise.all(Array.from({ length: 10 }, () => place(dabba('regular', trio('R')))));
+  const results = await Promise.all(Array.from({ length: 10 }, (_, i) => place(dabba('regular', trio('R')), { customer: { ...customer, phone: '987650001' + i } })));
   assert.equal(results.filter(r => r.status === 201).length, 3);
   assert.equal(results.filter(r => r.status === 409).length, 7);
   assert.deepEqual(await stockOf(env.db, 'CHIWDA-R'), { qty: 3, reserved: 3 });
@@ -352,4 +352,10 @@ test('migration: product photos move to the new main images only if still on the
   for (const m of MIGRATIONS) await env.db.prepare(m).run();
   const img = async id => (await env.db.prepare('SELECT image i FROM products WHERE id = ?').bind(id).first()).i;
   assert.equal(await img('swali'), '/images/swali-main.webp'); assert.equal(await img('chakli'), '/images/my-own-chakli.webp'); assert.equal(await img('chivda'), '/images/chivda-main.webp');
+});
+
+test('one phone number can hold only three unpaid orders', async () => {
+  const cart = dabba('regular', trio('R'));
+  for (let i = 0; i < 3; i++) assert.equal((await place(cart)).status, 201);
+  assert.equal((await place(cart)).status, 429);
 });

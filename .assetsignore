@@ -1,6 +1,7 @@
 node_modules
 worker
 tests
+docs
 data
 package.json
 package-lock.json
