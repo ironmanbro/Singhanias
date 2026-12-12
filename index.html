@@ -805,6 +805,7 @@
             <div id="ship-box" class="bg-white border border-brand-gold/40 rounded-xl p-3">
                 <p id="ship-msg" class="text-xs font-semibold text-brand-dark"></p>
                 <div class="h-2 bg-brand-card rounded-full mt-2 overflow-hidden"><div id="ship-bar" class="h-full bg-brand-saffron transition-all" style="width:0"></div></div>
+                <div id="ship-recs" class="hidden mt-3 space-y-2"></div>
             </div>
 
             <div id="cart-items-container" class="space-y-4"></div>
@@ -903,6 +904,7 @@
 
         // Dynamic (JS-made) text in English / Hindi
         const T = {
+            addRec:   ['Add', 'जोड़ें'],
             added:    ['added to your jhola', 'आपके झोले में जुड़ गया'],
             empty:    ['Your jhola is empty. Add some snacks!', 'आपका झोला ख़ाली है। कुछ स्नैक्स डालिए!'],
             each:     ['each', 'प्रति'],
@@ -1015,6 +1017,16 @@
                 window.Jhola ? Jhola.add(add, n) : (window.FX && FX.onAdd(add));
                 return;
             }
+            const rec = e.target.closest('[data-rec]');
+            if (rec) {
+                const { rec: sku, name, variant, paise } = rec.dataset;
+                const ex = cart.find(i => i.type === 'single' && i.sku === sku);
+                ex ? ex.qty++ : cart.push({ type: 'single', sku, name, variant, paise: +paise, qty: 1 });
+                saveCart(); showCartError([]); updateCartUI();
+                toast(`1x ${name} ${tr('added')}`);
+                $('cart-drawer').querySelector('button').focus();   // the clicked button was re-rendered away
+                return;
+            }
             const info = e.target.closest('[data-info]');
             if (info) openInfo(info.dataset.info);
         });
@@ -1080,6 +1092,8 @@
             $('ship-msg').textContent = !count ? tr('needMore').replace('{n}', FREE_DELIVERY_ABOVE) : (left > 0 ? tr('needMore').replace('{n}', left) : tr('unlocked'));
             $('ship-bar').style.width = Math.min(100, total / (FREE_DELIVERY_ABOVE * 100) * 100) + '%';
 
+            renderShipRecs(count ? left : 0);
+
             $('cart-items-container').innerHTML = cart.length ? cart.map((item, idx) => item.type === 'dabba' ? `
                 <div class="bg-white p-4 rounded-xl border border-brand-gold/60 space-y-2" data-dabba="${item.id}">
                     <div class="flex justify-between gap-3">
@@ -1119,6 +1133,22 @@
             $('reorder-btn').classList.toggle('hidden', !(store.get('last', []).length && !cart.length));
             const sv = cart.reduce((a, i) => a + (i.type === 'dabba' ? (i.saving_paise || 0) : 0), 0);
             $('cart-saving').classList.toggle('hidden', !(sv > 0)); if (sv > 0) $('cart-saving').textContent = '🎉 ' + tr('savingTotal').replace('{s}', money(sv));
+        }
+        // One pack per product: the cheapest that covers the gap, else the biggest. Needs the live catalogue, so sold-out packs never show.
+        function renderShipRecs(left) {
+            const box = $('ship-recs'), h = lang === 'hi';
+            const picks = left > 0 ? (window.__cat ? window.__cat.products : []).map(p => {
+                const can = p.variants.filter(v => v.kind === 'single' && v.in_stock && (cart.find(i => i.sku === v.sku)?.qty || 0) < Math.min(20, v.available))
+                    .sort((a, b) => a.price_paise - b.price_paise);
+                const v = can.find(x => x.price_paise >= left * 100) || can.pop();
+                return v && { sku: v.sku, name: (h && p.name_hi) || p.name, variant: [v.type, v.size].filter(Boolean).join(' · '), paise: v.price_paise };
+            }).filter(Boolean) : [];
+            picks.sort((a, b) => (a.paise < left * 100) - (b.paise < left * 100) || a.paise - b.paise);
+            box.classList.toggle('hidden', !picks.length);
+            box.innerHTML = picks.map(r => `<div class="flex items-center justify-between gap-3 border-t border-brand-dark/10 pt-2">
+                <p class="text-xs text-brand-dark min-w-0"><span class="font-bold">${r.name}</span><br><span class="text-brand-muted">${r.variant} · ${money(r.paise)}</span></p>
+                <button type="button" data-rec="${r.sku}" data-name="${r.name}" data-variant="${r.variant}" data-paise="${r.paise}" aria-label="${tr('addRec')} ${r.name} ${r.variant}" class="shrink-0 border border-brand-terracotta text-brand-terracotta px-4 min-h-[44px] rounded-full text-xs font-bold hover:bg-brand-terracotta hover:text-white transition">+ ${tr('addRec')}</button>
+            </div>`).join('');
         }
         const fmtWeight = g => (g >= 1000 && g % 100 === 0 ? `${g / 1000}kg` : `${g}g`);
         function changeQty(i, d) { if (cart[i].type !== 'single') return; cart[i].qty = Math.min(20, cart[i].qty + d); if (cart[i].qty <= 0) cart.splice(i, 1); saveCart(); showCartError([]); updateCartUI(); }
@@ -1168,7 +1198,7 @@
                 const res = await fetch('/api/catalogue'); if (!res.ok) return;
                 const cat = await res.json(); window.__cat = cat;
                 cat.products.forEach(p => p.variants.forEach(v => { if (v.kind === 'single') PRICE_PAISE[v.sku] = v.price_paise; }));
-                updatePrices(); renderPromoSave();
+                updatePrices(); renderPromoSave(); updateCartUI();
             } catch (e) { /* keep fallback prices */ }
         }
 
