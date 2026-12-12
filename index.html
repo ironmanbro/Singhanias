@@ -833,11 +833,21 @@
                 <span id="cart-total-price" class="font-serif font-bold text-2xl text-brand-terracotta">₹0</span>
             </div>
             <p class="text-[11px] text-center text-brand-muted" data-hi="डिलीवरी शुल्क और टैक्स (यदि हों) WhatsApp पर बताए जाएँगे।">Delivery charges and taxes, if any, are confirmed on WhatsApp.</p>
+            <div id="turnstile-box"></div>
             <button id="order-btn" onclick="checkoutWhatsApp()" class="w-full bg-[#25D366] text-white min-h-[52px] rounded-full font-semibold shadow-md hover:bg-[#22bf5b] transition text-sm" data-hi="WhatsApp पर ऑर्डर करें 💬">Order via WhatsApp 💬</button>
             <p class="text-[11px] text-center text-brand-muted" data-hi="भुगतान और उपलब्धता की पुष्टि हम सीधे WhatsApp पर करेंगे।">You'll confirm payment &amp; availability directly with us on WhatsApp.</p>
         </div>
     </aside>
 
+    <script>
+        // Bot check for ordering. Tokens are single-use, so checkout resets the widget after every attempt.
+        var turnstileToken = '', turnstileId;
+        function onTurnstileLoad() {
+            turnstileId = turnstile.render('#turnstile-box', { sitekey: '0x4AAAAAAGsHP1VGD0Vw_kYk', action: 'order', size: 'flexible',
+                callback: t => { turnstileToken = t; }, 'expired-callback': () => { turnstileToken = ''; }, 'error-callback': () => { turnstileToken = ''; } });
+        }
+    </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
     <script src="/allergens.js"></script>
     <script>
         /* ===================== EDIT ME ===================== */
@@ -909,6 +919,7 @@
             chatMsg:  ['Namaste! I have a question about Singhania\'s snacks.', 'नमस्ते! मुझे सिंघानिया के स्नैक्स के बारे में पूछना है।'],
             packs:    ['packs', 'पैक'], edit: ['Edit', 'बदलें'], remove: ['Remove', 'हटाएँ'], yourDabba: ['Your Dabba', 'आपका डब्बा'],
             tooMany:  ['You already have orders waiting. Please message us on WhatsApp.', 'आपके ऑर्डर पहले से बाक़ी हैं। कृपया हमें WhatsApp पर संदेश भेजें।'],
+            botCheck: ['Please complete the security check above the button, then try again.', 'कृपया बटन के ऊपर वाली सुरक्षा जाँच पूरी करें और दोबारा कोशिश करें।'],
             netErr:   ['We could not reach our order system. Please try again, or message us directly on WhatsApp.', 'हमारा ऑर्डर सिस्टम नहीं मिल रहा। कृपया दोबारा कोशिश करें, या सीधे WhatsApp पर संदेश भेजें।'],
             priceChanged: ['Some prices changed. Please review your jhola and order again.', 'कुछ दाम बदल गए हैं। कृपया अपना झोला देखकर दोबारा ऑर्डर करें।'],
             sending:  ['Sending…', 'भेज रहे हैं…'], chatDirect: ['Message us on WhatsApp', 'WhatsApp पर संदेश भेजें'],
@@ -1223,10 +1234,12 @@
             });
             if (bad) return;
 
+            if (!turnstileToken) return showCartError([tr('botCheck')], true);
+
             const btn = $('order-btn'), label = btn.innerHTML;
             btn.disabled = true; btn.textContent = tr('sending'); showCartError([]);
             try {
-                const { status, data } = await api('/api/orders', { customer: { name, phone, address, pin, date, gift }, ...cartPayload(), expected_total_paise: cartTotal(), ref: EXPERIMENTS_ON ? `v${exp.h}${exp.p}` : '' });
+                const { status, data } = await api('/api/orders', { customer: { name, phone, address, pin, date, gift }, ...cartPayload(), expected_total_paise: cartTotal(), ref: EXPERIMENTS_ON ? `v${exp.h}${exp.p}` : '', turnstile_token: turnstileToken });
                 if (status === 201) {
                     store.set('cust', { name, phone, address, pin });   // remember for next time
                     store.set('last', cart);                             // for "Reorder"
@@ -1242,9 +1255,9 @@
                 } else if (status === 422 && data.fields) {
                     const map = { name: 'cust-name', phone: 'cust-phone', address: 'cust-address', pin: 'cust-pin' };
                     Object.entries(data.fields).forEach(([f, msg]) => { if (map[f]) { $(map[f]).nextElementSibling.textContent = msg; $(map[f]).classList.add('border-red-500'); } });
-                } else showCartError([tr(status === 429 ? 'tooMany' : 'netErr')], true);
+                } else showCartError([tr(status === 429 ? 'tooMany' : status === 403 ? 'botCheck' : 'netErr')], true);
             } catch (e) { showCartError([tr('netErr')], true); }
-            finally { btn.disabled = false; btn.innerHTML = label; }
+            finally { btn.disabled = false; btn.innerHTML = label; turnstileToken = ''; window.turnstile && turnstile.reset(turnstileId); }
         }
 
         /* ---------- Init ---------- */

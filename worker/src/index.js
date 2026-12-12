@@ -130,6 +130,21 @@ async function requireAdmin(req, env) {
 const int = (v, min, max) => { if (!Number.isInteger(v) || v < min || v > max) throw new HttpError(400, 'invalid_number'); return v; };
 const bool = v => { if (typeof v !== 'boolean') throw new HttpError(400, 'invalid_boolean'); return v ? 1 : 0; };
 
+/** Turnstile bot check. Skipped where no secret is configured (local dev, tests); otherwise fails closed. */
+async function passesBotCheck(req, env, token) {
+  if (!env.TURNSTILE_SECRET) return true;
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: req.headers.get('cf-connecting-ip') || '' }),
+      signal: AbortSignal.timeout(10000)
+    });
+    const r = await res.json();
+    return r.success === true && r.action === 'order' && String(env.TURNSTILE_HOSTNAMES || '').split(',').includes(r.hostname);
+  } catch (e) { console.error('turnstile', e && e.message); return false; }
+}
+
 /* ------------------------------------------------------------------ routes */
 async function route(req, env) {
   const url = new URL(req.url);
@@ -148,12 +163,13 @@ async function route(req, env) {
   }
 
   if (m === 'POST' && path === '/api/orders') {
-    // shortcut: per-IP limit plus per-phone cap; a botnet with fake numbers gets past both, add Turnstile then.
+    // shortcut: per-IP limit plus per-phone cap; a IP limit is loose in production, so Turnstile below is the real gate.
     if (env.ORDER_LIMIT && !(await env.ORDER_LIMIT.limit({ key: req.headers.get('cf-connecting-ip') || 'local' })).success) throw new HttpError(429, 'too_many_orders');
     const body = await readJson(req);
     await expirePending(env);
     const cv = validateCustomer(body.customer);
     if (!cv.ok) throw new HttpError(422, 'invalid_customer', { fields: cv.errors });
+    if (!(await passesBotCheck(req, env, body.turnstile_token))) throw new HttpError(403, 'bot_check_failed');
     const open = await env.DB.prepare(`SELECT COUNT(*) AS n FROM orders WHERE status = 'pending' AND json_extract(customer_json, '$.phone') = ?`).bind(cv.clean.phone).first();
     if (open.n >= MAX_PENDING_PER_PHONE) throw new HttpError(429, 'too_many_orders');
     const cat = await loadCatalogue(env);

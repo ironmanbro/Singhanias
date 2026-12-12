@@ -9,11 +9,11 @@ const schemaFor = legacy => legacy ? SCHEMA.map(s => s.includes('CREATE TABLE IF
 const OLD_ORDER_DABBAS = 'CREATE TABLE IF NOT EXISTS order_dabbas (order_id TEXT NOT NULL REFERENCES orders(id), dabba_no INTEGER NOT NULL, format TEXT NOT NULL, packs INTEGER NOT NULL, weight_g INTEGER NOT NULL, subtotal_paise INTEGER NOT NULL, PRIMARY KEY (order_id, dabba_no))';
 
 /** legacy: true builds the database the way the PREVIOUS version did (no discount columns, nothing seeded) to test self-upgrade. */
-export async function start({ legacy = false } = {}) {
+export async function start({ legacy = false, bindings = {}, ...options } = {}) {
   const mf = new Miniflare({
     modules: true, scriptPath: fileURLToPath(new URL('../worker/src/index.js', import.meta.url)), modulesRoot: fileURLToPath(new URL('../worker/src', import.meta.url)), modulesRules: [{ type: 'ESModule', include: ['**/*.js'] }],
     compatibilityDate: '2025-01-01', d1Databases: { DB: 'test-db' },
-    bindings: { ADMIN_TOKEN: ADMIN, WHATSAPP_NUMBER: '919320685055' }
+    bindings: { ADMIN_TOKEN: ADMIN, WHATSAPP_NUMBER: '919320685055', ...bindings }, ...options
   });
   const db = await mf.getD1Database('DB');
   for (const s of schemaFor(legacy)) await db.prepare(s).run();
