@@ -636,16 +636,6 @@
             </div>
         </section>
 
-        <!-- Gifting & bulk orders -->
-        <section id="gifting" class="py-16 px-4 sm:px-6 lg:px-8 bg-brand-indigo text-white text-center">
-            <div class="max-w-2xl mx-auto space-y-4 reveal">
-                <div class="text-3xl">🎁</div>
-                <h2 class="font-serif text-3xl font-bold" data-hi="गिफ़्टिंग और बड़े ऑर्डर">Gifting &amp; bulk orders</h2>
-                <p class="text-white/85" data-hi="त्योहार के हैम्पर, शादी, या ऑफ़िस गिफ़्टिंग? हमें WhatsApp पर बताइए, हम आपके हिसाब से डब्बा सजा देंगे।">Planning festival hampers, a wedding or office gifting? Tell us on WhatsApp and we'll pack a dabba for you.</p>
-                <a id="gift-wa" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold px-8 min-h-[48px] rounded-full" data-hi="WhatsApp पर बात करें 💬">Talk to us on WhatsApp 💬</a>
-            </div>
-        </section>
-
         <!-- Customer chitthiyan: appears automatically once you add entries to REVIEWS in the script -->
         <section id="reviews" class="hidden py-20 bg-brand-card px-4 sm:px-6 lg:px-8">
             <div class="max-w-5xl mx-auto text-center space-y-10">
@@ -692,10 +682,6 @@
                 <details class="reveal bg-brand-card border border-brand-gold/30 rounded-xl p-4">
                     <summary class="flex justify-between items-center font-semibold text-sm min-h-[44px]"><span data-hi="तेल, घी या एयर-फ्राइड: कौन-सा चुनूँ?">Oil, ghee or air-fried: which should I pick?</span><span class="chev transition text-brand-saffron">▾</span></summary>
                     <p class="text-sm text-brand-muted mt-2" data-hi="घी वाली मठरी सबसे ख़ुशबूदार और शाही है, तेल वाली रोज़ की चाय के लिए बढ़िया है, और एयर-फ्राइड हल्की व सेहतमंद पसंद है।">Ghee is the richest and most aromatic, oil is perfect for everyday chai, and air-fried is the lighter, healthier choice.</p>
-                </details>
-                <details class="reveal bg-brand-card border border-brand-gold/30 rounded-xl p-4">
-                    <summary class="flex justify-between items-center font-semibold text-sm min-h-[44px]"><span data-hi="गिफ़्ट या बल्क ऑर्डर?">Gift or bulk orders?</span><span class="chev transition text-brand-saffron">▾</span></summary>
-                    <p class="text-sm text-brand-muted mt-2" data-hi="जी हाँ! झोले में गिफ़्ट संदेश लिख सकते हैं, या बड़े ऑर्डर के लिए सीधे WhatsApp पर बात करें।">Yes! Add a gift message in your jhola, or message us on WhatsApp for large orders.</p>
                 </details>
             </div>
         </section>
@@ -823,7 +809,6 @@
                     <label for="cust-date" class="text-xs text-brand-muted block mb-1" data-hi="डिलीवरी की पसंदीदा तारीख़ (वैकल्पिक)">Preferred delivery date (optional)</label>
                     <input type="date" id="cust-date" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-sm focus:outline-none focus:border-brand-saffron">
                 </div>
-                <label for="cust-gift" class="text-xs text-brand-muted block mb-1" data-hi="🎁 गिफ़्ट संदेश (वैकल्पिक)">🎁 Gift message (optional)</label><textarea id="cust-gift" rows="2" maxlength="200" placeholder="🎁 Gift message (optional)" data-hi-ph="🎁 गिफ़्ट संदेश (वैकल्पिक)" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-sm focus:outline-none focus:border-brand-saffron resize-none"></textarea>
                 <p class="text-[11px] text-brand-muted" data-hi="🔒 आपकी जानकारी अगली बार के लिए सिर्फ़ इसी डिवाइस पर सेव रहती है।">🔒 Your details are saved only on this device for next time.</p>
             </div>
         </div>
@@ -1248,7 +1233,6 @@
             const address = $('cust-address').value.trim();
             const pin = $('cust-pin').value.trim();
             const date = $('cust-date').value;
-            const gift = $('cust-gift').value.trim();
 
             const errs = {
                 'cust-name': name.length < 2 ? tr('errName') : '',
@@ -1269,7 +1253,7 @@
             const btn = $('order-btn'), label = btn.innerHTML;
             btn.disabled = true; btn.textContent = tr('sending'); showCartError([]);
             try {
-                const { status, data } = await api('/api/orders', { customer: { name, phone, address, pin, date, gift }, ...cartPayload(), expected_total_paise: cartTotal(), ref: EXPERIMENTS_ON ? `v${exp.h}${exp.p}` : '', turnstile_token: turnstileToken });
+                const { status, data } = await api('/api/orders', { customer: { name, phone, address, pin, date }, ...cartPayload(), expected_total_paise: cartTotal(), ref: EXPERIMENTS_ON ? `v${exp.h}${exp.p}` : '', turnstile_token: turnstileToken });
                 if (status === 201) {
                     store.set('cust', { name, phone, address, pin });   // remember for next time
                     store.set('last', cart);                             // for "Reorder"
@@ -1303,7 +1287,6 @@
         setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('show')), 12000);   // fail-safe only
 
         $('footer-wa').href = `https://wa.me/${WHATSAPP_NUMBER}`;
-        $('gift-wa').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Namaste! I'd like to enquire about gifting / a bulk order from Singhania's.")}`;
         $('share-wa').href = `https://wa.me/?text=${encodeURIComponent("Try Singhania's home-made Rajasthani snacks 🪔 " + location.href.split('#')[0])}`;
         if (FSSAI_NUMBER) { $('fssai').textContent = 'FSSAI Lic. No. ' + FSSAI_NUMBER; $('fssai').classList.remove('hidden'); }
         if (INSTAGRAM_URL) { $('insta').href = INSTAGRAM_URL; $('insta-li').classList.remove('hidden'); }

@@ -13,7 +13,6 @@
       ['Build your own Dabba: pick 3 to 6 packs!', 'अपना डब्बा बनाओ: 3 से 6 पैक चुनो!'],
       ['Chai + mathri = the perfect pair, sa! ☕', 'चाय + मठरी = बढ़िया जोड़ी, सा! ☕'],
       ['Got an allergy? Please check the allergy list first.', 'एलर्जी है? पहले एलर्जी की सूची देख लो।'],
-      ['Planning a gift or a big order? Message Maa on WhatsApp!', 'गिफ़्ट या बड़ा ऑर्डर? माँ को WhatsApp करो!'],
       ['Psst… try tapping the logo five times. 🤫', 'श्श… लोगो पर पाँच बार टैप करके देखो। 🤫']
     ],
     added: ['Wah! Great choice! 🎉', 'वाह! बढ़िया पसंद! 🎉'],

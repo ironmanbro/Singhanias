@@ -136,7 +136,7 @@
 
   /* ---- button ripple ---- */
   safe(() => {
-    document.querySelectorAll('#hero a.rounded-full, [data-add], #order-btn, #gift-wa, .vbtn, #pay-wa, #reorder-btn').forEach(el => el.classList.add('rip'));
+    document.querySelectorAll('#hero a.rounded-full, [data-add], #order-btn, .vbtn, #pay-wa, #reorder-btn').forEach(el => el.classList.add('rip'));
     document.addEventListener('pointerdown', e => {
       const b = e.target.closest('.rip'); if (!b || reduced || b.disabled) return;
       const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, s = document.createElement('span');
