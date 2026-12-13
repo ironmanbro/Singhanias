@@ -119,6 +119,9 @@ export function priceCart(cat, input) {
 }
 
 /** Returns { ok, errors: {field: msg}, clean } */
+/** Delivery area: Mumbai 400001-400104 and Thane city 400601-400615. */
+export const servesPin = pin => /^\d{6}$/.test(pin) && ((+pin >= 400001 && +pin <= 400104) || (+pin >= 400601 && +pin <= 400615));
+
 export function validateCustomer(c) {
   const errors = {};
   const str = (v, max) => String(v ?? '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, max);
@@ -131,7 +134,7 @@ export function validateCustomer(c) {
   if (name.length < 2) errors.name = 'Please enter your name';
   if (!/^[6-9]\d{9}$/.test(phone)) errors.phone = 'Enter a valid 10-digit mobile number';
   if (address.length < 8) errors.address = 'Please enter your full address';
-  if (!/^\d{6}$/.test(pin)) errors.pin = 'Enter a valid 6-digit pincode';
+  if (!servesPin(pin)) errors.pin = 'We deliver only in Mumbai and Thane for now';
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.date = 'Invalid date';
   return { ok: Object.keys(errors).length === 0, errors, clean: { name, phone, address, pin, date, gift } };
 }

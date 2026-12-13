@@ -157,8 +157,8 @@
                     <!-- Time-of-day greeting (set by fx.js) -->
                     <p id="greet" class="font-serif italic text-brand-indigo text-lg"></p>
                     <div class="inline-flex items-center bg-brand-card px-3 py-1.5 rounded-full border border-brand-gold/50 text-xs font-semibold text-brand-terracotta uppercase tracking-wider"
-                         data-hi="✦ छोटे बैच में ताज़ा बना • राजस्थान से भेजा गया ✦">
-                        ✦ Made Fresh in Small Batches • Shipped from Rajasthan ✦
+                         data-hi="✦ छोटे बैच में ताज़ा बना • मुंबई और ठाणे में डिलीवरी ✦">
+                        ✦ Made Fresh in Small Batches • Delivered in Mumbai &amp; Thane ✦
                     </div>
                     <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-brand-dark"
                         data-hi='घर से आई चिट्ठी, <span class="italic text-brand-terracotta">जिसे आप खा सकते हैं।</span>'>
@@ -901,7 +901,7 @@
             errName:  ['Please enter your name', 'कृपया अपना नाम लिखें'],
             errPhone: ['Enter a valid 10-digit mobile number', '10 अंकों का सही मोबाइल नंबर लिखें'],
             errAddr:  ['Please enter your full address', 'कृपया पूरा पता लिखें'],
-            errPin:   ['Enter a valid 6-digit pincode', '6 अंकों का सही पिनकोड लिखें'],
+            errPin:   ['We deliver only in Mumbai and Thane for now', 'अभी हम सिर्फ़ मुंबई और ठाणे में डिलीवरी करते हैं'],
             ing:      ['Ingredients', 'सामग्री'], shelf: ['Shelf life', 'कितने दिन चलता है'], pair: ['Enjoy with', 'किसके साथ खाएँ'],
             chatMsg:  ['Namaste! I have a question about Singhania\'s snacks.', 'नमस्ते! मुझे सिंघानिया के स्नैक्स के बारे में पूछना है।'],
             packs:    ['packs', 'पैक'], edit: ['Edit', 'बदलें'], remove: ['Remove', 'हटाएँ'], yourDabba: ['Your Dabba', 'आपका डब्बा'],
@@ -1238,7 +1238,7 @@
                 'cust-name': name.length < 2 ? tr('errName') : '',
                 'cust-phone': /^[6-9]\d{9}$/.test(phone) ? '' : tr('errPhone'),
                 'cust-address': address.length < 8 ? tr('errAddr') : '',
-                'cust-pin': /^\d{6}$/.test(pin) ? '' : tr('errPin')
+                'cust-pin': /^4000(0[1-9]|[1-9]\d)$|^40010[0-4]$|^4006(0[1-9]|1[0-5])$/.test(pin) ? '' : tr('errPin')
             };
             let bad = false;
             Object.entries(errs).forEach(([id, msg]) => {

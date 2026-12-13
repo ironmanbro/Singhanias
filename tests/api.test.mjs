@@ -3,6 +3,7 @@
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { start, regular, customer, order, stockOf } from './helpers.mjs';
+import { servesPin } from '../worker/src/core.js';
 
 let env;
 before(async () => { env = await start(); });
@@ -358,4 +359,12 @@ test('one phone number can hold only three unpaid orders', async () => {
   const cart = dabba('regular', trio('R'));
   for (let i = 0; i < 3; i++) assert.equal((await place(cart)).status, 201);
   assert.equal((await place(cart)).status, 429);
+});
+
+test('only Mumbai and Thane PINs can order', async () => {
+  for (const p of ['400001', '400104', '400601', '400615']) assert.equal(servesPin(p), true, p);
+  for (const p of ['400000', '400105', '400600', '400616', '400703', '302001', '40009']) assert.equal(servesPin(p), false, p);
+  const r = await env.call('/api/orders', { method: 'POST', body: { customer: { ...customer, pin: '400703' }, ...dabba('regular', trio('R')) } });
+  assert.equal(r.status, 422);
+  assert.ok(JSON.stringify(r.data).includes('We deliver only in Mumbai and Thane for now'));
 });
