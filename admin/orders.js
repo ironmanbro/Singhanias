@@ -12,8 +12,8 @@
   function cardHtml(o) {
     const c = o.customer, step = nextStep(o), phone = esc(c.phone);
     const groups = new Map();
-    for (const i of o.items) { const k = i.dabba_no ? 'Dabba ' + i.dabba_no : ''; groups.set(k, [...(groups.get(k) || []), i]); }
-    const items = [...groups].map(([title, list]) => `${title ? `<p class="font-bold">${title}</p>` : ''}<ul>${list.map(i => `<li>${i.qty} × ${esc(i.product_name)} <span class="text-brand-muted">${weight(i.weight_g)}</span></li>`).join('')}</ul>`).join('');
+    for (const i of o.items) { const k = i.dabba_no ? 'Dabba ' + i.dabba_no : 'Separate packs'; groups.set(k, [...(groups.get(k) || []), i]); }
+    const items = [...groups].map(([title, list]) => `<p class="font-bold">${title}</p><ul>${list.map(i => `<li>${i.qty} × ${esc(i.product_name)} <span class="text-brand-muted">${i.dabba_no ? weight(i.weight_g) : esc(i.label)}</span></li>`).join('')}</ul>`).join('');
     const date = c.date ? `<p class="font-bold">Deliver on ${esc(new Date(c.date + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }))}</p>` : '';
     const link = 'flex items-center justify-center text-center min-h-[48px] rounded-full border border-brand-indigo text-brand-indigo font-bold text-sm';
     return `<article class="bg-white border border-brand-gold/60 rounded-xl p-4 space-y-3">
@@ -25,7 +25,7 @@
       <div class="grid grid-cols-3 gap-2">
         <a class="${link}" href="tel:${phone}">Call</a>
         <a class="${link}" href="https://wa.me/91${phone}" target="_blank" rel="noopener">WhatsApp</a>
-        <button type="button" class="${link}" data-copy="${esc(o.id)}">Copy for Porter</button>
+        <button type="button" class="${link}" data-copy="${esc(o.id)}">Copy for<br>Porter</button>
       </div>
       ${step ? `<button type="button" data-step="${step}" data-id="${esc(o.id)}" class="w-full min-h-[52px] rounded-full bg-green-700 text-white font-bold">${STEP[step]}</button>` : ''}
       ${o.status === 'pending' ? `<button type="button" data-step="cancel" data-id="${esc(o.id)}" class="w-full min-h-[44px] underline text-sm text-brand-muted">Cancel order</button>` : ''}

@@ -34,3 +34,8 @@ test('admin scripts only look up elements their pages have', () => {
     for (const [, id] of read(js).matchAll(/\$\('([\w-]+)'\)/g)) assert.ok(read(page).includes(`id="${id}"`), `${js} needs #${id}`);
   }
 });
+
+test('loose packs have their own heading and say which kind to pack', () => {
+  const html = cardHtml({ ...base, items: [base.items[0], { dabba_no: null, product_name: 'Swali', label: 'Pure Desi Ghee · 250gms', qty: 1, weight_g: 250 }] });
+  assert.match(html, /Dabba 1[\s\S]*Separate packs[\s\S]*1 × Swali[\s\S]*Pure Desi Ghee · 250gms/);
+});
