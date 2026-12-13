@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rupees = p => (p / 100).toFixed(2);
-  let token = ''; try { token = sessionStorage.getItem('singhanias_admin') || ''; } catch (e) {}
+  let token = ''; try { token = localStorage.getItem('singhanias_admin') || ''; } catch (e) {}
   let msgTimer;
 
   function say(text, bad) {
@@ -20,7 +20,7 @@
   }
   const act = async (fn, ok) => { try { await fn(); say(ok); await load(); } catch (e) { say(e.message, true); } };
 
-  function signOut() { token = ''; try { sessionStorage.removeItem('singhanias_admin'); } catch (e) {} $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('logout').classList.add('hidden'); }
+  function signOut() { token = ''; try { localStorage.removeItem('singhanias_admin'); } catch (e) {} $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('logout').classList.add('hidden'); }
 
   function render(d) {
     $('s-enabled').checked = d.settings.dabba_enabled; $('s-min').value = d.settings.min_packs; $('s-max').value = d.settings.max_packs;
@@ -41,12 +41,6 @@
           <td><button type="button" data-save="${esc(v.sku)}" class="px-3 min-h-[36px] rounded-full bg-brand-terracotta text-white text-xs font-bold">Save</button></td></tr>`).join('')}
         </tbody></table></div>
       </div>`).join('');
-    $('orders').innerHTML = d.orders.length ? d.orders.map(o => `
-      <div class="border border-brand-gold/40 rounded-lg p-3 text-sm flex flex-wrap items-center justify-between gap-2">
-        <div><b>${esc(o.id)}</b> · ₹${rupees(o.total_paise)} · <span class="font-semibold ${o.status === 'paid' ? 'text-green-800' : o.status === 'pending' ? 'text-brand-terracotta' : 'text-brand-muted'}">${esc(o.status)}</span>
-          <div class="text-xs text-brand-muted">${esc(o.customer.name)} · ${esc(o.customer.phone)} · ${new Date(o.created_at).toLocaleString('en-IN')}${o.ref ? ' · ' + esc(o.ref) : ''}</div></div>
-        ${o.status === 'pending' ? `<div class="flex gap-2"><button data-paid="${esc(o.id)}" class="px-4 min-h-[44px] rounded-full bg-green-700 text-white font-bold text-xs">Mark paid</button><button data-cancel="${esc(o.id)}" class="px-4 min-h-[44px] rounded-full border border-brand-dark/40 font-bold text-xs">Cancel</button></div>` : ''}
-      </div>`).join('') : '<p class="text-sm text-brand-muted">No orders yet.</p>';
     $('movements').innerHTML = d.movements.length ? d.movements.map(m => `<div>${esc(m.created_at.slice(0, 16).replace('T', ' '))} · ${esc(m.sku)} · ${esc(m.reason)} · on hand ${m.delta >= 0 ? '+' : ''}${m.delta}, reserved ${m.reserved_delta >= 0 ? '+' : ''}${m.reserved_delta}${m.order_id ? ' · ' + esc(m.order_id) : ''}</div>`).join('') : 'No movements yet.';
   }
 
@@ -54,7 +48,7 @@
 
   $('login-btn').onclick = async () => {
     token = $('token').value.trim(); $('login-err').textContent = '';
-    try { await load(); try { sessionStorage.setItem('singhanias_admin', token); } catch (e) {} $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('logout').classList.remove('hidden'); }
+    try { await load(); try { localStorage.setItem('singhanias_admin', token); } catch (e) {} $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('logout').classList.remove('hidden'); }
     catch (e) { $('login-err').textContent = e.message === 'admin_not_configured' ? 'Admin is not configured on the server yet.' : 'That token did not work.'; }
   };
   $('token').addEventListener('keydown', e => { if (e.key === 'Enter') $('login-btn').click(); });
@@ -76,8 +70,6 @@
         await call('/api/admin/stock/' + s.dataset.save, 'POST', { qty: parseInt(g('qty').value, 10) });
       }, 'Saved ' + s.dataset.save);
     }
-    const paid = e.target.closest('[data-paid]'); if (paid) return act(() => call(`/api/admin/orders/${paid.dataset.paid}/paid`, 'POST'), 'Marked paid');
-    const can = e.target.closest('[data-cancel]'); if (can && confirm('Cancel this order and release its stock?')) return act(() => call(`/api/admin/orders/${can.dataset.cancel}/cancel`, 'POST'), 'Order cancelled');
   });
 
   if (token) { load().then(() => { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('logout').classList.remove('hidden'); }).catch(() => signOut()); }
