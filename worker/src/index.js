@@ -201,8 +201,13 @@ async function admin(req, env, path, m) {
   if (m === 'GET' && path === '/api/admin/state') {
     await expirePending(env);
     const cat = await loadCatalogue(env);
-    const orders = (await env.DB.prepare('SELECT id, status, total_paise, created_at, expires_at, paid_at, customer_json, ref FROM orders ORDER BY created_at DESC LIMIT 50').all()).results
-      .map(o => ({ ...o, customer: JSON.parse(o.customer_json), customer_json: undefined }));
+    // Everything still needing work, however old, plus the latest 50 finished ones.
+    const open = `status = 'pending' OR (status = 'paid' AND sent_at IS NULL)`;
+    const rows = (await env.DB.prepare(`SELECT id, status, total_paise, created_at, expires_at, paid_at, packed_at, sent_at, customer_json, ref FROM orders
+      WHERE ${open} OR id IN (SELECT id FROM orders WHERE NOT (${open}) ORDER BY created_at DESC LIMIT 50) ORDER BY created_at DESC`).all()).results;
+    const items = (await env.DB.prepare('SELECT order_id, dabba_no, product_name, label, qty, weight_g FROM order_items WHERE order_id IN (SELECT value FROM json_each(?)) ORDER BY id')
+      .bind(JSON.stringify(rows.map(o => o.id))).all()).results;
+    const orders = rows.map(o => ({ ...o, customer: JSON.parse(o.customer_json), customer_json: undefined, items: items.filter(i => i.order_id === o.id).map(({ order_id, ...i }) => i) }));
     const movements = (await env.DB.prepare('SELECT * FROM stock_movements ORDER BY id DESC LIMIT 40').all()).results;
     return json({
       settings: cat.settings,
@@ -263,6 +268,17 @@ async function admin(req, env, path, m) {
   if ((r = path.match(/^\/api\/admin\/orders\/(SG-[A-Z0-9-]+)\/(paid|cancel)$/)) && m === 'POST') {
     const res = await transition(env, r[1], r[2] === 'paid' ? 'paid' : 'cancelled');
     return json({ order_id: r[1], status: res.status, changed: res.changed });
+  }
+
+  if ((r = path.match(/^\/api\/admin\/orders\/(SG-[A-Z0-9-]+)\/(packed|sent)$/)) && m === 'POST') {
+    const [col, needs] = r[2] === 'packed' ? ['packed_at', `status = 'paid'`] : ['sent_at', 'packed_at IS NOT NULL'];
+    const done = await env.DB.prepare(`UPDATE orders SET ${col} = ? WHERE id = ? AND ${col} IS NULL AND ${needs}`).bind(nowISO(), r[1]).run();
+    if (!done.meta.changes) {
+      const o = await env.DB.prepare(`SELECT ${col} AS done FROM orders WHERE id = ?`).bind(r[1]).first();
+      if (!o) throw new HttpError(404, 'order_not_found');
+      if (!o.done) throw new HttpError(409, r[2] === 'packed' ? 'not_paid' : 'not_packed');
+    }
+    return json({ order_id: r[1], changed: !!done.meta.changes });
   }
 
   if (m === 'POST' && path === '/api/admin/expire') { await expirePending(env); return json({ ok: true }); }

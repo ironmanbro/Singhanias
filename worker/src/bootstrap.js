@@ -7,7 +7,7 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, name TEXT NOT NULL, name_hi TEXT, short_desc TEXT, short_desc_hi TEXT, image TEXT, sort INTEGER NOT NULL DEFAULT 0, enabled INTEGER NOT NULL DEFAULT 1)`,
   `CREATE TABLE IF NOT EXISTS variants (sku TEXT PRIMARY KEY, product_id TEXT NOT NULL REFERENCES products(id), kind TEXT NOT NULL CHECK (kind IN ('dabba','single')), format TEXT REFERENCES formats(id), type TEXT, size TEXT, label TEXT NOT NULL, weight_g INTEGER NOT NULL CHECK (weight_g > 0), price_paise INTEGER NOT NULL CHECK (price_paise >= 0), enabled INTEGER NOT NULL DEFAULT 1)`,
   `CREATE TABLE IF NOT EXISTS stock (sku TEXT PRIMARY KEY REFERENCES variants(sku), qty INTEGER NOT NULL DEFAULT 0, reserved INTEGER NOT NULL DEFAULT 0, CHECK (qty >= 0 AND reserved >= 0 AND reserved <= qty))`,
-  `CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, status TEXT NOT NULL CHECK (status IN ('pending','paid','cancelled','expired')), customer_json TEXT NOT NULL, total_paise INTEGER NOT NULL, ref TEXT, created_at TEXT NOT NULL, expires_at TEXT NOT NULL, paid_at TEXT, closed_at TEXT, whatsapp_text TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, status TEXT NOT NULL CHECK (status IN ('pending','paid','cancelled','expired')), customer_json TEXT NOT NULL, total_paise INTEGER NOT NULL, ref TEXT, created_at TEXT NOT NULL, expires_at TEXT NOT NULL, paid_at TEXT, closed_at TEXT, whatsapp_text TEXT NOT NULL, packed_at TEXT, sent_at TEXT)`,
   `CREATE TABLE IF NOT EXISTS order_dabbas (order_id TEXT NOT NULL REFERENCES orders(id), dabba_no INTEGER NOT NULL, format TEXT NOT NULL, packs INTEGER NOT NULL, weight_g INTEGER NOT NULL, subtotal_paise INTEGER NOT NULL, gross_paise INTEGER NOT NULL DEFAULT 0, discount_percent INTEGER NOT NULL DEFAULT 0, discount_paise INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (order_id, dabba_no))`,
   `CREATE TABLE IF NOT EXISTS order_items (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id TEXT NOT NULL REFERENCES orders(id), dabba_no INTEGER, sku TEXT NOT NULL, product_name TEXT NOT NULL, label TEXT NOT NULL, qty INTEGER NOT NULL CHECK (qty > 0), weight_g INTEGER NOT NULL, unit_price_paise INTEGER NOT NULL, line_paise INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS stock_movements (id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL, delta INTEGER NOT NULL DEFAULT 0, reserved_delta INTEGER NOT NULL DEFAULT 0, reason TEXT NOT NULL, order_id TEXT, created_at TEXT NOT NULL)`,
@@ -66,7 +66,9 @@ export const MIGRATIONS = [
 export const COLUMN_MIGRATIONS = [
   ['order_dabbas', 'gross_paise', 'INTEGER NOT NULL DEFAULT 0'],
   ['order_dabbas', 'discount_percent', 'INTEGER NOT NULL DEFAULT 0'],
-  ['order_dabbas', 'discount_paise', 'INTEGER NOT NULL DEFAULT 0']
+  ['order_dabbas', 'discount_paise', 'INTEGER NOT NULL DEFAULT 0'],
+  ['orders', 'packed_at', 'TEXT'],
+  ['orders', 'sent_at', 'TEXT']
 ];
 export async function addMissingColumns(db, defs = COLUMN_MIGRATIONS) {
   const have = {};

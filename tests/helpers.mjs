@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { SCHEMA, seedStatements } from '../worker/src/bootstrap.js';
 
 export const ADMIN = 'test-admin-token';
-const schemaFor = legacy => legacy ? SCHEMA.map(s => s.includes('CREATE TABLE IF NOT EXISTS order_dabbas') ? OLD_ORDER_DABBAS : s) : SCHEMA;
+const schemaFor = legacy => legacy ? SCHEMA.map(s => s.includes('CREATE TABLE IF NOT EXISTS order_dabbas') ? OLD_ORDER_DABBAS : s.replace(', packed_at TEXT, sent_at TEXT', '')) : SCHEMA;
 
 const OLD_ORDER_DABBAS = 'CREATE TABLE IF NOT EXISTS order_dabbas (order_id TEXT NOT NULL REFERENCES orders(id), dabba_no INTEGER NOT NULL, format TEXT NOT NULL, packs INTEGER NOT NULL, weight_g INTEGER NOT NULL, subtotal_paise INTEGER NOT NULL, PRIMARY KEY (order_id, dabba_no))';
 

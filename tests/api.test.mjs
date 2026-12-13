@@ -340,6 +340,8 @@ test('an older live database (no discount columns, empty catalogue) upgrades its
     const cat = await legacy.call('/api/catalogue'); assert.equal(cat.status, 200); assert.equal(cat.data.products.length, 3);
     const cols = (await legacy.db.prepare('PRAGMA table_info(order_dabbas)').all()).results.map(c => c.name);
     for (const c of ['gross_paise', 'discount_percent', 'discount_paise']) assert.ok(cols.includes(c), c + ' was added');
+    const orderCols = (await legacy.db.prepare('PRAGMA table_info(orders)').all()).results.map(c => c.name);
+    for (const c of ['packed_at', 'sent_at']) assert.ok(orderCols.includes(c), c + ' was added');
     const o = await legacy.call('/api/orders', { method: 'POST', body: order(dabba('regular', trio('R'))) });
     assert.equal(o.status, 201); assert.equal(o.data.total_paise, 30240);
     const row = await legacy.db.prepare('SELECT discount_percent, discount_paise FROM order_dabbas WHERE order_id = ?').bind(o.data.order_id).first();
@@ -367,4 +369,34 @@ test('only Mumbai and Thane PINs can order', async () => {
   const r = await env.call('/api/orders', { method: 'POST', body: { customer: { ...customer, pin: '400703' }, ...dabba('regular', trio('R')) } });
   assert.equal(r.status, 422);
   assert.ok(JSON.stringify(r.data).includes('We deliver only in Mumbai and Thane for now'));
+});
+
+const paidOrder = async () => { const id = (await place(dabba('regular', trio('R')))).data.order_id; return id; };
+const step = (id, s) => env.admin(`/api/admin/orders/${id}/${s}`, { method: 'POST' });
+const find = async id => (await env.admin('/api/admin/state')).data.orders.find(o => o.id === id);
+
+test('packed then sent, in order', async () => {
+  const id = await paidOrder();
+  let r = await step(id, 'packed'); assert.equal(r.status, 409); assert.equal(r.data.error, 'not_paid');
+  await step(id, 'paid');
+  r = await step(id, 'sent'); assert.equal(r.status, 409); assert.equal(r.data.error, 'not_packed');
+  r = await step(id, 'packed'); assert.equal(r.data.changed, true);
+  const first = (await find(id)).packed_at; assert.ok(first);
+  r = await step(id, 'packed'); assert.equal(r.data.changed, false);
+  assert.equal((await find(id)).packed_at, first);
+  r = await step(id, 'sent'); assert.equal(r.data.changed, true); assert.ok((await find(id)).sent_at);
+  assert.equal((await step('SG-0000-ZZZZ', 'packed')).status, 404);
+});
+test('state lists dabba and loose items', async () => {
+  const id = (await place({ ...dabba('regular', trio('R')), lines: [{ sku: 'SWALI-OIL-250', qty: 2 }] })).data.order_id;
+  const items = (await find(id)).items;
+  assert.equal(items.filter(i => i.dabba_no === 1).length, 3);
+  const loose = items.find(i => i.dabba_no === null);
+  assert.equal(loose.qty, 2); assert.ok(loose.product_name && loose.label && loose.weight_g);
+});
+test('unfinished orders are never cut off by the 50 limit', async () => {
+  const id = await paidOrder();
+  const ins = env.db.prepare(`INSERT INTO orders (id, status, customer_json, total_paise, created_at, expires_at, packed_at, sent_at, whatsapp_text) VALUES (?, 'paid', '{}', 1, ?, ?, ?, ?, '')`);
+  await env.db.batch(Array.from({ length: 51 }, (_, i) => ins.bind('SG-X-' + i, '2099-01-01', '2099-01-01', '2099-01-01', '2099-01-01')));
+  assert.ok(await find(id));
 });
