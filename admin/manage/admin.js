@@ -52,7 +52,7 @@
     catch (e) { $('login-err').textContent = e.message === 'admin_not_configured' ? 'Admin is not configured on the server yet.' : 'That token did not work.'; }
   };
   $('token').addEventListener('keydown', e => { if (e.key === 'Enter') $('login-btn').click(); });
-  $('logout').onclick = signOut; $('refresh').onclick = () => act(load, 'Refreshed');
+  $('logout').onclick = signOut;
 
   const parseTiers = txt => txt.split(',').map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^(\d+)\s*:\s*(\d+)$/); if (!m) throw new Error('Tiers look like 3:10, 6:15'); return { min_packs: +m[1], percent: +m[2] }; });
   $('s-save').onclick = () => act(() => call('/api/admin/settings', 'PUT', { dabba_enabled: $('s-enabled').checked, min_packs: +$('s-min').value, max_packs: +$('s-max').value, low_stock_threshold: +$('s-low').value, reservation_hours: +$('s-hours').value, dabba_tiers: parseTiers($('s-tiers').value) }), 'Settings saved');

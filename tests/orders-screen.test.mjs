@@ -1,6 +1,7 @@
 // The order screen's pure helpers. The DOM code does not run here.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 await import('../admin/orders.js');
 const { nextStep, porterText, cardHtml } = globalThis.OrderView;
 
@@ -25,4 +26,11 @@ test('card escapes customer text and lists every item', () => {
   assert.ok(!html.includes('Deliver on') && !html.includes('Gift'));
   assert.match(cardHtml({ ...base, customer: { ...base.customer, date: '2026-12-20', gift: 'Happy day' } }), /Deliver on[\s\S]*Gift note: Happy day/);
   assert.match(html, /Cancel order/); assert.ok(!cardHtml({ ...base, status: 'paid' }).includes('Cancel order'));
+});
+
+test('admin scripts only look up elements their pages have', () => {
+  for (const [js, page] of [['admin/orders.js', 'admin/index.html'], ['admin/manage/admin.js', 'admin/manage/index.html']]) {
+    const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+    for (const [, id] of read(js).matchAll(/\$\('([\w-]+)'\)/g)) assert.ok(read(page).includes(`id="${id}"`), `${js} needs #${id}`);
+  }
 });
