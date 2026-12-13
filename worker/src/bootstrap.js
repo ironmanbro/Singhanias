@@ -74,7 +74,8 @@ export async function addMissingColumns(db, defs = COLUMN_MIGRATIONS) {
   const have = {};
   for (const [table, col, def] of defs) {
     if (!have[table]) have[table] = new Set((await db.prepare(`PRAGMA table_info(${table})`).all()).results.map(r => r.name));
-    if (!have[table].has(col)) { await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${col} ${def}`).run(); have[table].add(col); }
+    if (!have[table].has(col)) { await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${col} ${def}`).run().catch(e => { if (!/duplicate column/i.test(e.message)) throw e; });   // another instance added it first
+      have[table].add(col); }
   }
 }
 

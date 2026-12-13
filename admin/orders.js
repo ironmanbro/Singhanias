@@ -38,7 +38,7 @@
   const $ = id => document.getElementById(id);
   const KEY = 'singhanias_admin';
   let token = ''; try { token = localStorage.getItem(KEY) || ''; } catch (e) {}
-  let orders = [], tab = 'todo', busy = false;
+  let orders = [], tab = 'todo', busy = false, steppedAt = 0;
 
   function say(text, bad) {
     const m = $('msg'); m.textContent = text;
@@ -92,12 +92,14 @@
       return;
     }
     const b = e.target.closest('[data-step]');
-    if (!b || busy || (b.dataset.step === 'cancel' && !confirm('Cancel this order?'))) return;
+    if (!b || busy || Date.now() - steppedAt < 1500 || (b.dataset.step === 'cancel' && !confirm('Cancel this order?'))) return;
     busy = true; b.disabled = true; say('');
     try {
       const r = await call(`/api/admin/orders/${b.dataset.id}/${b.dataset.step}`, 'POST');
+      say('Saved ✓');
       if (b.dataset.step === 'paid' && r.status !== 'paid') say(`This order ${r.status === 'expired' ? 'expired' : 'was cancelled'}. Ask the customer to order again.`, true);
       await load();
+      steppedAt = Date.now();
     } catch (err) { say(err.message, true); b.disabled = false; }
     busy = false;
   });

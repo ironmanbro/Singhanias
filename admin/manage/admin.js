@@ -72,5 +72,5 @@
     }
   });
 
-  if (token) { load().then(() => { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('logout').classList.remove('hidden'); }).catch(() => signOut()); }
+  if (token) { load().then(() => { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('logout').classList.remove('hidden'); }).catch(() => { if (token) $('login-err').textContent = 'Could not load. Check your internet and reload.'; }); }
 })();

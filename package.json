@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "wrangler dev --local --port 8787",
     "build:css": "tailwindcss -c tailwind.config.js -i input.css -o styles.css --minify",
-    "test": "node --test tests/api.test.mjs tests/turnstile.test.mjs tests/orders-screen.test.mjs",
+    "test": "node --test tests/api.test.mjs tests/turnstile.test.mjs tests/orders-screen.test.mjs tests/admin-behaviour.test.mjs",
     "test:ui": "node tests/ui.test.mjs"
   },
   "devDependencies": {
