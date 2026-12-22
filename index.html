@@ -144,7 +144,7 @@
 
     <main id="top">
         <!-- Hero Section -->
-        <section id="hero" class="dots relative overflow-hidden pt-16 md:pt-24 pb-24 px-4 sm:px-6 lg:px-8">
+        <section id="hero" class="dots relative overflow-hidden pt-5 lg:pt-24 pb-14 lg:pb-24 px-4 sm:px-6 lg:px-8">
             <div class="hero-tint"></div>
             <!-- Kites (Jaipur Makar Sankranti) -->
             <div class="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -152,10 +152,10 @@
                 <svg class="kite hidden sm:block" style="top:4%;left:52%;animation-delay:-3s;width:30px" viewBox="0 0 40 64"><path d="M20 0 40 22 20 44 0 22z" fill="#B99A58"/><path d="M20 0v44M0 22h40" stroke="#F5EBDD" stroke-width="1.2"/><path d="M20 44c-5 6 5 10 0 20" stroke="#641E2B" fill="none" stroke-width="1.2"/></svg>
                 <svg class="kite" style="top:3%;right:5%;animation-delay:-5s;width:28px" viewBox="0 0 40 64"><path d="M20 0 40 22 20 44 0 22z" fill="#3C3029"/><path d="M20 0v44M0 22h40" stroke="#F5EBDD" stroke-width="1.2"/><path d="M20 44c-5 6 5 10 0 20" stroke="#641E2B" fill="none" stroke-width="1.2"/></svg>
             </div>
-            <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6">
+            <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-4 lg:space-y-6">
                     <!-- Time-of-day greeting (set by fx.js) -->
-                    <p id="greet" class="font-serif italic text-brand-indigo text-lg"></p>
+                    <p id="greet" class="hidden lg:block font-serif italic text-brand-indigo text-lg"></p>
                     <div class="inline-flex items-center bg-brand-card px-3 py-1.5 rounded-full border border-brand-gold/50 text-xs font-semibold text-brand-terracotta uppercase tracking-wider"
                          data-hi="✦ छोटे बैच में ताज़ा बना • मुंबई और ठाणे में डिलीवरी ✦">
                         ✦ Made Fresh in Small Batches • Delivered in Mumbai &amp; Thane ✦
@@ -164,30 +164,30 @@
                         data-hi='घर से आई चिट्ठी, <span class="italic text-brand-terracotta">जिसे आप खा सकते हैं।</span>'>
                         A letter from home <span class="italic text-brand-terracotta">you can eat.</span>
                     </h1>
-                    <p class="text-sm font-semibold tracking-wide text-brand-saffron"
+                    <p class="hidden lg:block text-sm font-semibold tracking-wide text-brand-saffron"
                        data-hi="माँ की असली रेसिपी • हाथ से बने राजस्थानी स्वाद • शुद्ध और ताज़ा">Authentic Mom's Recipe • Handcrafted Rajasthani Flavors • Pure &amp; Fresh</p>
-                    <p class="text-lg text-brand-muted max-w-xl font-normal leading-relaxed"
+                    <p class="text-base lg:text-lg text-brand-muted max-w-xl font-normal leading-relaxed"
                        data-hi="माँ की ख़ास रेसिपी से बनी कुरकुरी राजस्थानी मठरी, चकली और पोहा चिवड़ा, ताज़े तेल या शुद्ध देसी घी में। कोई प्रिज़र्वेटिव नहीं, बस ढेर सारी यादें।">
                         Crispy Rajasthani Swali (Mathri), Chakli and Poha Chivda made from Mom's special recipe in fresh oil or pure desi ghee. Zero preservatives, maximum nostalgia.
                     </p>
                     <div class="flex flex-wrap gap-4 pt-2">
                         <a href="#dabba" class="bg-brand-terracotta text-white px-8 min-h-[48px] py-3 rounded-full font-medium shadow-md hover:bg-brand-saffron transition flex items-center space-x-2">
-                            <span data-hi="स्नैक्स देखें">Explore Snacks</span><span>→</span>
+                            <span data-hi="अभी ऑर्डर करें">Order now</span><span id="hero-from"></span><span>→</span>
                         </a>
                         <a href="#story" class="border border-brand-dark/20 text-brand-dark px-8 min-h-[48px] py-3 rounded-full font-medium hover:bg-brand-card transition flex items-center" data-hi="माँ की चिट्ठी पढ़ें">Read Maa's Letter</a>
                     </div>
-                    <ul class="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-semibold text-brand-muted border-t border-brand-dark/10">
+                    <ul class="pt-6 hidden sm:grid sm:grid-cols-3 gap-4 text-xs font-semibold text-brand-muted border-t border-brand-dark/10">
                         <li class="flex items-center space-x-2"><span>☀</span><span data-hi="माँ की ख़ास रेसिपी">Mom's Special Recipe</span></li>
                         <li class="flex items-center space-x-2"><span>🪔</span><span data-hi="ताज़ा तेल / देसी घी">Fresh Oil / Desi Ghee</span></li>
                         <li class="flex items-center space-x-2"><span>✿</span><span data-hi="शून्य प्रिज़र्वेटिव">Zero Preservatives</span></li>
                     </ul>
                 </div>
 
-                <div class="lg:col-span-5 relative">
+                <div class="lg:col-span-5 relative order-first lg:order-none">
                     <!-- Jharokha arch frame -->
-                    <div data-crunch class="arch relative overflow-hidden shadow-2xl border-4 border-white bg-brand-card aspect-[3/4]">
-                        <img src="images/hero.webp" alt="Brass thali of mathri, chakli and chiwda on a block-printed cloth with marigolds and chai" width="768" height="1376" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=FALLBACK_IMG">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent flex items-end justify-center p-8 text-center">
+                    <div data-crunch class="arch relative overflow-hidden shadow-2xl border-4 border-white bg-brand-card aspect-[4/3] sm:aspect-[2/1] lg:aspect-[3/4]">
+                        <img src="images/hero.webp" alt="Brass thali of mathri, chakli and chiwda on a block-printed cloth with marigolds and chai" width="768" height="1376" fetchpriority="high" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=FALLBACK_IMG">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent hidden lg:flex items-end justify-center p-8 text-center">
                             <p class="text-white font-serif italic text-sm">"Jab tum chhote the, rasoi se aati khushboo..."</p>
                         </div>
                         <div class="jaali absolute bottom-0 inset-x-0"></div>
@@ -201,10 +201,10 @@
         <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Mom's Special Recipe</span><span>Zero Preservatives</span><span>Fresh in Small Batches</span><span>Fresh Oil or Desi Ghee</span><span>Homemade Marwari Flavours</span><span>Packed with Love</span><span>Mom's Special Recipe</span><span>Zero Preservatives</span><span>Fresh in Small Batches</span><span>Fresh Oil or Desi Ghee</span><span>Homemade Marwari Flavours</span><span>Packed with Love</span></div></div>
 
         <!-- Product Catalog / The Dabba Section -->
-        <section id="dabba" class="pt-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <section id="dabba" class="pt-8 lg:pt-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-6 lg:mb-14 space-y-3">
                 <!-- Brass dabba (tap to open/close) + chai -->
-                <div id="shop-art" class="flex items-end justify-center gap-6 select-none">
+                <div id="shop-art" class="hidden lg:flex items-end justify-center gap-6 select-none">
                     <svg id="dabba-art" viewBox="0 0 240 170" class="w-56 h-auto overflow-visible" role="img" aria-label="A brass dabba opening to reveal snacks">
                         <defs><linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#B07A1E"/><stop offset=".45" stop-color="#F2D27A"/><stop offset="1" stop-color="#9A6516"/></linearGradient></defs>
                         <ellipse cx="120" cy="158" rx="70" ry="7" fill="#3C3029" opacity=".15"/>
@@ -235,19 +235,12 @@
                 <p id="batch-note" class="hidden inline-block bg-brand-indigo/10 text-brand-indigo text-xs font-bold px-4 py-1.5 rounded-full"></p>
             </div>
 
-            <a href="/build-your-dabba/" class="reveal block max-w-3xl mx-auto mb-10 rounded-2xl border border-brand-gold bg-brand-terracotta text-white p-6 sm:p-8 text-center hover:opacity-95 transition">
-                <p class="text-xs uppercase tracking-widest text-brand-gold font-bold" data-hi="नया">New</p>
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1" data-hi="आपका डब्बा। आपकी पसंद।">Your Dabba. Your Favourites.</h3>
-                <p class="text-white/85 text-sm mt-2" data-hi="सिग्नेचर स्वाली, चकली और चिवड़ा के 3 से 6 पैक चुनिए और अपना डब्बा बनाइए।">Pick 3 to 6 packs of Signature Swali, Chakli and Chiwda and create a Dabba made just for you.</p>
-                <p id="promo-save" class="hidden mt-3 inline-block bg-white/15 border border-white/30 rounded-full px-4 py-1.5 text-sm font-bold text-brand-gold"></p>
-                <br><span class="inline-block mt-4 bg-brand-gold text-brand-dark font-bold px-6 py-2.5 rounded-full" data-hi="अपना डब्बा बनाइए →">Build Your Dabba →</span>
-            </a>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div id="shop-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
 
                 <!-- Product 1: Swali (Mathri) -->
-                <div class="reveal bg-brand-card rounded-2xl p-6 sm:p-8 border border-brand-gold/30 shadow-sm flex flex-col justify-between">
+                <div class="reveal bg-brand-card rounded-2xl p-4 sm:p-8 border border-brand-gold/30 shadow-sm flex flex-col justify-between">
                     <div>
-                        <div class="mb-6">
+                        <div class="mb-3 sm:mb-6">
                             <div data-crunch class="arch aspect-video overflow-hidden relative">
                                 <img id="swali-main" loading="lazy" decoding="async" src="images/swali-main.webp" alt="Swali (Mathri) in a bowl" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=FALLBACK_IMG">
                                 <span class="absolute bottom-3 left-3 bg-brand-terracotta text-white text-xs px-3 py-1 rounded-full font-semibold" data-hi="सबसे ज़्यादा पसंद">Bestseller</span>
@@ -263,12 +256,12 @@
                         <h3 class="font-serif text-2xl font-bold text-brand-dark">Signature Swali<svg class="inline-block w-4 h-4 ml-1 align-middle" viewBox="0 0 16 16" role="img" aria-label="Vegetarian"><title>Vegetarian</title><rect x="1" y="1" width="14" height="14" fill="none" stroke="#2E7D32" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="#2E7D32"/></svg></h3>
                         <p class="text-xs text-brand-saffron font-semibold mt-1">स्वाली / मठरी</p>
                         <p class="text-[11px] font-semibold text-brand-terracotta mt-1" data-hi="इसमें है: गेहूँ (ग्लूटेन)। घी वाले में दूध।">Contains: wheat (gluten). Ghee version contains milk.</p>
-                        <p class="text-brand-muted text-sm mt-3 leading-relaxed" data-hi="माँ की ख़ास रेसिपी से बनी असली, कुरकुरी राजस्थानी मठरी।">Authentic, crispy Rajasthani Mathri crafted with mom's special recipe.</p>
+                        <p class="hidden sm:block text-brand-muted text-sm mt-3 leading-relaxed" data-hi="माँ की ख़ास रेसिपी से बनी असली, कुरकुरी राजस्थानी मठरी।">Authentic, crispy Rajasthani Mathri crafted with mom's special recipe.</p>
                         <button type="button" data-info="swali" class="mt-2 text-xs font-bold text-brand-indigo underline underline-offset-2 min-h-[36px]" data-hi="एलर्जी जानकारी और विवरण">Allergy info &amp; details</button>
 
                         <div class="mt-4 space-y-2">
                             <label class="text-xs font-bold uppercase tracking-wider text-brand-dark block" data-hi="बनाने का तरीक़ा:">Cooking Style:</label>
-                            <div class="grid grid-cols-1 gap-2 min-[480px]:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                            <div class="grid grid-cols-3 gap-2 lg:grid-cols-1 xl:grid-cols-3">
                                 <button type="button" data-p="swali" data-c="type" data-v="Fresh Oil" class="vbtn sel px-3 py-2 text-xs font-semibold rounded-lg border border-brand-gold/50 bg-brand-bg text-brand-dark hover:border-brand-saffron transition">Fresh Oil</button>
                                 <button type="button" data-p="swali" data-c="type" data-v="Pure Desi Ghee" class="vbtn px-3 py-2 text-xs font-semibold rounded-lg border border-brand-gold/50 bg-brand-bg text-brand-dark hover:border-brand-saffron transition">Pure Desi Ghee</button>
                                 <button type="button" data-p="swali" data-c="type" data-v="Air-Fried" class="vbtn px-3 py-2 text-xs font-semibold rounded-lg border border-brand-gold/50 bg-brand-bg text-brand-dark hover:border-brand-saffron transition">Air-Fried (Healthy)</button>
@@ -285,26 +278,24 @@
                         </div>
                     </div>
 
-                    <div class="mt-8 pt-6 border-t border-brand-dark/10 flex flex-wrap items-center justify-between gap-3">
+                    <div class="mt-4 pt-4 sm:mt-8 sm:pt-6 border-t border-brand-dark/10 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <span class="text-xs text-brand-muted block" data-hi="कीमत">Price</span>
                             <span id="swali-price" class="font-serif text-2xl font-bold text-brand-dark">₹120</span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <div class="flex items-center border border-brand-dark/20 rounded-full bg-white overflow-hidden">
-                                <button type="button" data-qty="swali" data-d="-1" aria-label="Decrease quantity" class="w-10 h-11 text-lg font-bold hover:bg-brand-card">−</button>
-                                <span id="swali-qty" class="w-6 text-center text-sm font-bold">1</span>
-                                <button type="button" data-qty="swali" data-d="1" aria-label="Increase quantity" class="w-10 h-11 text-lg font-bold hover:bg-brand-card">+</button>
-                            </div>
-                            <button type="button" data-add="swali" class="bg-brand-terracotta text-white px-5 min-h-[44px] rounded-full text-sm font-semibold hover:bg-brand-saffron transition shadow-sm" data-hi="झोले में डालें 🪔">Add to Jhola 🪔</button>
+                        <button type="button" data-add="swali" class="bg-brand-terracotta text-white px-5 min-h-[44px] rounded-full text-sm font-semibold hover:bg-brand-saffron transition shadow-sm" data-hi="झोले में डालें 🪔">Add to Jhola 🪔</button>
+                        <div id="swali-step" class="hidden scroll-mb-20 items-center rounded-full bg-brand-terracotta text-white">
+                            <button type="button" data-qty="swali" data-d="-1" aria-label="Decrease quantity" class="w-12 h-11 text-xl font-bold">−</button>
+                            <span id="swali-qty" class="w-8 text-center font-bold" aria-live="polite">1</span>
+                            <button type="button" data-qty="swali" data-d="1" aria-label="Increase quantity" class="w-12 h-11 text-xl font-bold">+</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Product 2: Chakli -->
-                <div class="reveal bg-brand-card rounded-2xl p-6 sm:p-8 border border-brand-gold/30 shadow-sm flex flex-col justify-between">
+                <div class="reveal bg-brand-card rounded-2xl p-4 sm:p-8 border border-brand-gold/30 shadow-sm flex flex-col justify-between">
                     <div>
-                        <div class="mb-6">
+                        <div class="mb-3 sm:mb-6">
                             <div data-crunch class="arch aspect-video overflow-hidden relative">
                                 <img id="chakli-main" loading="lazy" decoding="async" src="images/chakli-main.webp" alt="Crunchy ribbed Chakli" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=FALLBACK_IMG">
                                 <span class="absolute bottom-3 left-3 bg-brand-gold text-brand-dark text-xs px-3 py-1 rounded-full font-semibold" data-hi="माँ की ख़ास">Mom's Special</span>
@@ -321,7 +312,7 @@
                         <h3 class="font-serif text-2xl font-bold text-brand-dark">Signature Chakli<svg class="inline-block w-4 h-4 ml-1 align-middle" viewBox="0 0 16 16" role="img" aria-label="Vegetarian"><title>Vegetarian</title><rect x="1" y="1" width="14" height="14" fill="none" stroke="#2E7D32" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="#2E7D32"/></svg></h3>
                         <p class="text-xs text-brand-saffron font-semibold mt-1">चकली</p>
                         <p class="text-[11px] font-semibold text-brand-terracotta mt-1" data-hi="इसमें है: तिल, दूध (दही)।">Contains: sesame, milk (curd).</p>
-                        <p class="text-brand-muted text-sm mt-3 leading-relaxed" data-hi="कुरकुरी, सुनहरी चकली, घर पर ताज़ा बनी।">Crunchy, golden chakli, made fresh at home.</p>
+                        <p class="hidden sm:block text-brand-muted text-sm mt-3 leading-relaxed" data-hi="कुरकुरी, सुनहरी चकली, घर पर ताज़ा बनी।">Crunchy, golden chakli, made fresh at home.</p>
                         <button type="button" data-info="chakli" class="mt-2 text-xs font-bold text-brand-indigo underline underline-offset-2 min-h-[36px]" data-hi="एलर्जी जानकारी और विवरण">Allergy info &amp; details</button>
 
                         <div class="mt-4 space-y-2">
@@ -334,26 +325,24 @@
                         </div>
                     </div>
 
-                    <div class="mt-8 pt-6 border-t border-brand-dark/10 flex flex-wrap items-center justify-between gap-3">
+                    <div class="mt-4 pt-4 sm:mt-8 sm:pt-6 border-t border-brand-dark/10 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <span class="text-xs text-brand-muted block" data-hi="कीमत">Price</span>
                             <span id="chakli-price" class="font-serif text-2xl font-bold text-brand-dark">₹120</span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <div class="flex items-center border border-brand-dark/20 rounded-full bg-white overflow-hidden">
-                                <button type="button" data-qty="chakli" data-d="-1" aria-label="Decrease quantity" class="w-10 h-11 text-lg font-bold hover:bg-brand-card">−</button>
-                                <span id="chakli-qty" class="w-6 text-center text-sm font-bold">1</span>
-                                <button type="button" data-qty="chakli" data-d="1" aria-label="Increase quantity" class="w-10 h-11 text-lg font-bold hover:bg-brand-card">+</button>
-                            </div>
-                            <button type="button" data-add="chakli" class="bg-brand-terracotta text-white px-5 min-h-[44px] rounded-full text-sm font-semibold hover:bg-brand-saffron transition shadow-sm" data-hi="झोले में डालें 🪔">Add to Jhola 🪔</button>
+                        <button type="button" data-add="chakli" class="bg-brand-terracotta text-white px-5 min-h-[44px] rounded-full text-sm font-semibold hover:bg-brand-saffron transition shadow-sm" data-hi="झोले में डालें 🪔">Add to Jhola 🪔</button>
+                        <div id="chakli-step" class="hidden scroll-mb-20 items-center rounded-full bg-brand-terracotta text-white">
+                            <button type="button" data-qty="chakli" data-d="-1" aria-label="Decrease quantity" class="w-12 h-11 text-xl font-bold">−</button>
+                            <span id="chakli-qty" class="w-8 text-center font-bold" aria-live="polite">1</span>
+                            <button type="button" data-qty="chakli" data-d="1" aria-label="Increase quantity" class="w-12 h-11 text-xl font-bold">+</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Product 3: Chivda (roasted poha) -->
-                <div class="reveal bg-brand-card rounded-2xl p-6 sm:p-8 border border-brand-gold/30 shadow-sm flex flex-col justify-between">
+                <div class="reveal bg-brand-card rounded-2xl p-4 sm:p-8 border border-brand-gold/30 shadow-sm flex flex-col justify-between">
                     <div>
-                        <div class="mb-6">
+                        <div class="mb-3 sm:mb-6">
                             <div data-crunch class="arch aspect-video overflow-hidden relative">
                                 <img id="chivda-main" loading="lazy" decoding="async" src="images/chivda-main.webp" alt="Roasted poha chivda with peanuts and curry leaves" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=FALLBACK_IMG">
                                 <span class="absolute bottom-3 left-3 bg-brand-indigo text-white text-xs px-3 py-1 rounded-full font-semibold" data-hi="चाय का साथी">Tea-time favourite</span>
@@ -369,7 +358,7 @@
                         <h3 class="font-serif text-2xl font-bold text-brand-dark">Signature Chiwda<svg class="inline-block w-4 h-4 ml-1 align-middle" viewBox="0 0 16 16" role="img" aria-label="Vegetarian"><title>Vegetarian</title><rect x="1" y="1" width="14" height="14" fill="none" stroke="#2E7D32" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="#2E7D32"/></svg></h3>
                         <p class="text-xs text-brand-saffron font-semibold mt-1">भुना पोहा चिवड़ा</p>
                         <p class="text-[11px] font-semibold text-brand-terracotta mt-1" data-hi="इसमें है: मूँगफली, चना।">Contains: peanuts, chickpea (chana).</p>
-                        <p class="text-brand-muted text-sm mt-3 leading-relaxed" data-hi="हल्का, कुरकुरा और चटपटा भुना पोहा चिवड़ा, घर पर ताज़ा बना।">Light, crunchy and tangy roasted poha chiwda, made fresh at home.</p>
+                        <p class="hidden sm:block text-brand-muted text-sm mt-3 leading-relaxed" data-hi="हल्का, कुरकुरा और चटपटा भुना पोहा चिवड़ा, घर पर ताज़ा बना।">Light, crunchy and tangy roasted poha chiwda, made fresh at home.</p>
                         <button type="button" data-info="chivda" class="mt-2 text-xs font-bold text-brand-indigo underline underline-offset-2 min-h-[36px]" data-hi="एलर्जी जानकारी और विवरण">Allergy info &amp; details</button>
 
                         <div class="mt-4 space-y-2">
@@ -382,22 +371,27 @@
                         </div>
                     </div>
 
-                    <div class="mt-8 pt-6 border-t border-brand-dark/10 flex flex-wrap items-center justify-between gap-3">
+                    <div class="mt-4 pt-4 sm:mt-8 sm:pt-6 border-t border-brand-dark/10 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <span class="text-xs text-brand-muted block" data-hi="कीमत">Price</span>
                             <span id="chivda-price" class="font-serif text-2xl font-bold text-brand-dark">₹120</span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <div class="flex items-center border border-brand-dark/20 rounded-full bg-white overflow-hidden">
-                                <button type="button" data-qty="chivda" data-d="-1" aria-label="Decrease quantity" class="w-10 h-11 text-lg font-bold hover:bg-brand-card">−</button>
-                                <span id="chivda-qty" class="w-6 text-center text-sm font-bold">1</span>
-                                <button type="button" data-qty="chivda" data-d="1" aria-label="Increase quantity" class="w-10 h-11 text-lg font-bold hover:bg-brand-card">+</button>
-                            </div>
-                            <button type="button" data-add="chivda" class="bg-brand-terracotta text-white px-5 min-h-[44px] rounded-full text-sm font-semibold hover:bg-brand-saffron transition shadow-sm" data-hi="झोले में डालें 🪔">Add to Jhola 🪔</button>
+                        <button type="button" data-add="chivda" class="bg-brand-terracotta text-white px-5 min-h-[44px] rounded-full text-sm font-semibold hover:bg-brand-saffron transition shadow-sm" data-hi="झोले में डालें 🪔">Add to Jhola 🪔</button>
+                        <div id="chivda-step" class="hidden scroll-mb-20 items-center rounded-full bg-brand-terracotta text-white">
+                            <button type="button" data-qty="chivda" data-d="-1" aria-label="Decrease quantity" class="w-12 h-11 text-xl font-bold">−</button>
+                            <span id="chivda-qty" class="w-8 text-center font-bold" aria-live="polite">1</span>
+                            <button type="button" data-qty="chivda" data-d="1" aria-label="Increase quantity" class="w-12 h-11 text-xl font-bold">+</button>
                         </div>
                     </div>
                 </div>
             </div>
+            <a href="/build-your-dabba/" class="reveal block max-w-3xl mx-auto mt-10 rounded-2xl border border-brand-gold bg-brand-terracotta text-white p-6 sm:p-8 text-center hover:opacity-95 transition">
+                <p class="text-xs uppercase tracking-widest text-brand-gold font-bold" data-hi="नया">New</p>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1" data-hi="आपका डब्बा। आपकी पसंद।">Your Dabba. Your Favourites.</h3>
+                <p class="text-white/85 text-sm mt-2" data-hi="सिग्नेचर स्वाली, चकली और चिवड़ा के 3 से 6 पैक चुनिए और अपना डब्बा बनाइए।">Pick 3 to 6 packs of Signature Swali, Chakli and Chiwda and create a Dabba made just for you.</p>
+                <p id="promo-save" class="hidden mt-3 inline-block bg-white/15 border border-white/30 rounded-full px-4 py-1.5 text-sm font-bold text-brand-gold"></p>
+                <br><span class="inline-block mt-4 bg-brand-gold text-brand-dark font-bold px-6 py-2.5 rounded-full" data-hi="अपना डब्बा बनाइए →">Build Your Dabba →</span>
+            </a>
         </section>
 
         <!-- Numbers that count up -->
@@ -778,57 +772,64 @@
     <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-brand-dark/50 backdrop-blur-sm z-50 hidden"></div>
     <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[450px] bg-brand-bg shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
 
-        <div class="p-6 border-b border-brand-dark/10 flex items-center justify-between bg-brand-card">
+        <div class="px-5 py-3 border-b border-brand-dark/10 flex items-center justify-between bg-brand-card">
             <div>
-                <h3 class="font-serif text-xl font-bold text-brand-dark" data-hi="आपका झोला">Your Jhola (झोला)</h3>
-                <p class="text-xs text-brand-muted" data-hi="ताज़े स्नैक्स भेजने को तैयार">Fresh snacks ready for dispatch</p>
+                <div data-step-of="1"><h3 class="font-serif text-xl font-bold text-brand-dark" data-hi="आपका झोला">Your Jhola</h3><p class="text-xs text-brand-muted" data-hi="चरण 1 / 2">Step 1 of 2</p></div>
+                <div data-step-of="2" class="hidden"><button type="button" id="step-back" onclick="setStep(1)" class="text-sm font-bold underline min-h-[44px]" data-hi="← झोला">← Jhola</button><h3 class="font-serif text-xl font-bold text-brand-dark" data-hi="कहाँ भेजें?">Where should we send it?</h3><p class="text-xs text-brand-muted" data-hi="चरण 2 / 2">Step 2 of 2</p></div>
             </div>
             <button onclick="toggleCart()" aria-label="Close cart" class="w-11 h-11 rounded-full bg-brand-bg border border-brand-dark/10 flex items-center justify-center font-bold hover:bg-brand-terracotta hover:text-white transition">✕</button>
         </div>
 
-        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <div id="cart-scroll" class="flex-1 overflow-y-auto p-5 space-y-5">
+            <div id="cart-error" class="hidden rounded-xl border border-red-300 bg-red-50 text-red-800 text-sm p-3 space-y-1" role="alert"></div>
+            <div data-step-of="1" class="space-y-5">
+            <div id="cart-items-container" class="space-y-4"></div>
             <!-- Free delivery progress -->
             <div id="ship-box" class="bg-white border border-brand-gold/40 rounded-xl p-3">
                 <p id="ship-msg" class="text-xs font-semibold text-brand-dark"></p>
                 <div class="h-2 bg-brand-card rounded-full mt-2 overflow-hidden"><div id="ship-bar" class="h-full bg-brand-saffron transition-all" style="width:0"></div></div>
                 <div id="ship-recs" class="hidden mt-3 space-y-2"></div>
             </div>
-
-            <div id="cart-items-container" class="space-y-4"></div>
             <p id="cart-saving" class="hidden rounded-xl bg-[#E7F3EA] border border-[#9CC9A8] text-[#245B35] text-sm font-bold p-3 text-center"></p>
-            <div id="cart-error" class="hidden rounded-xl border border-red-300 bg-red-50 text-red-800 text-sm p-3 space-y-1" role="alert"></div>
             <button id="reorder-btn" type="button" class="hidden w-full border border-brand-indigo text-brand-indigo min-h-[44px] rounded-full text-sm font-semibold hover:bg-brand-indigo hover:text-white transition" data-hi="↻ पिछला ऑर्डर दोबारा डालें">↻ Reorder my last order</button>
 
-            <div class="space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-brand-dark" data-hi="डिलीवरी की जानकारी:">Delivery Details:</h4>
-                <div><label for="cust-name" class="text-xs text-brand-muted block mb-1" data-hi="आपका पूरा नाम *">Your Full Name *</label><input type="text" id="cust-name" autocomplete="name" placeholder="Your Full Name *" data-hi-ph="आपका पूरा नाम *" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-sm focus:outline-none focus:border-brand-saffron"><small class="err text-red-600 text-xs"></small></div>
-                <div><label for="cust-phone" class="text-xs text-brand-muted block mb-1" data-hi="फ़ोन नंबर (10 अंक) *">Phone Number (10 digits) *</label><input type="tel" id="cust-phone" autocomplete="tel" inputmode="numeric" placeholder="Phone Number (10 digits) *" data-hi-ph="फ़ोन नंबर (10 अंक) *" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-sm focus:outline-none focus:border-brand-saffron"><small class="err text-red-600 text-xs"></small></div>
-                <div><label for="cust-address" class="text-xs text-brand-muted block mb-1" data-hi="पूरा पता *">Full Address *</label><textarea id="cust-address" rows="2" autocomplete="street-address" placeholder="Full Address *" data-hi-ph="पूरा पता *" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-sm focus:outline-none focus:border-brand-saffron resize-none"></textarea><small class="err text-red-600 text-xs"></small></div>
-                <div><label for="cust-pin" class="text-xs text-brand-muted block mb-1" data-hi="पिनकोड (6 अंक) *">Pincode (6 digits) *</label><input type="text" id="cust-pin" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="Pincode (6 digits) *" data-hi-ph="पिनकोड (6 अंक) *" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-sm focus:outline-none focus:border-brand-saffron"><small class="err text-red-600 text-xs"></small></div>
+            <div id="pin-row">
+                <div><label for="cust-pin" class="text-xs text-brand-muted block mb-1" data-hi="आपका पिनकोड, डिलीवरी जाँचने के लिए">Your pincode, to check delivery</label><input type="text" id="cust-pin" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="Pincode (6 digits) *" data-hi-ph="पिनकोड (6 अंक) *" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-base focus:outline-none focus:border-brand-saffron"><small class="err text-red-600 text-xs"></small></div>
+            </div>
+            </div>
+
+            <div data-step-of="2" class="hidden space-y-3">
+                <div><label for="cust-name" class="text-xs text-brand-muted block mb-1" data-hi="आपका पूरा नाम *">Your Full Name *</label><input type="text" id="cust-name" autocomplete="name" placeholder="Your Full Name *" data-hi-ph="आपका पूरा नाम *" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-base focus:outline-none focus:border-brand-saffron"><small class="err text-red-600 text-xs"></small></div>
+                <div><label for="cust-phone" class="text-xs text-brand-muted block mb-1" data-hi="फ़ोन नंबर (10 अंक) *">Phone Number (10 digits) *</label><input type="tel" id="cust-phone" autocomplete="tel" inputmode="numeric" placeholder="Phone Number (10 digits) *" data-hi-ph="फ़ोन नंबर (10 अंक) *" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-base focus:outline-none focus:border-brand-saffron"><small class="err text-red-600 text-xs"></small></div>
+                <div><label for="cust-address" class="text-xs text-brand-muted block mb-1" data-hi="पूरा पता *">Full Address *</label><textarea id="cust-address" rows="2" autocomplete="street-address" placeholder="Full Address *" data-hi-ph="पूरा पता *" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-base focus:outline-none focus:border-brand-saffron resize-none"></textarea><small class="err text-red-600 text-xs"></small></div>
                 <div>
                     <label for="cust-date" class="text-xs text-brand-muted block mb-1" data-hi="डिलीवरी की पसंदीदा तारीख़ (वैकल्पिक)">Preferred delivery date (optional)</label>
-                    <input type="date" id="cust-date" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-sm focus:outline-none focus:border-brand-saffron">
+                    <input type="date" id="cust-date" class="w-full px-4 py-3 rounded-xl border border-brand-dark/20 bg-white text-base focus:outline-none focus:border-brand-saffron">
                 </div>
                 <p class="text-[11px] text-brand-muted" data-hi="🔒 आपकी जानकारी अगली बार के लिए सिर्फ़ इसी डिवाइस पर सेव रहती है।">🔒 Your details are saved only on this device for next time.</p>
             </div>
         </div>
 
-        <div class="p-6 bg-brand-card border-t border-brand-dark/10 space-y-3">
+        <div class="px-5 py-4 bg-brand-card border-t border-brand-dark/10 space-y-3">
             <div class="flex justify-between items-center">
                 <span class="font-serif font-bold text-lg text-brand-dark" data-hi="कुल रक़म">Total Amount</span>
                 <span id="cart-total-price" class="font-serif font-bold text-2xl text-brand-terracotta">₹0</span>
             </div>
             <p class="text-[11px] text-center text-brand-muted" data-hi="डिलीवरी शुल्क और टैक्स (यदि हों) WhatsApp पर बताए जाएँगे।">Delivery charges and taxes, if any, are confirmed on WhatsApp.</p>
+            <button type="button" id="next-btn" data-step-of="1" onclick="toDetails()" class="w-full bg-brand-terracotta text-white min-h-[52px] rounded-full font-semibold shadow-md" data-hi="आगे बढ़ें →">Continue →</button>
+            <div data-step-of="2" class="hidden space-y-3">
             <div id="turnstile-box"></div>
             <button id="order-btn" onclick="checkoutWhatsApp()" class="w-full bg-[#25D366] text-white min-h-[52px] rounded-full font-semibold shadow-md hover:bg-[#22bf5b] transition text-sm" data-hi="WhatsApp पर ऑर्डर करें 💬">Order via WhatsApp 💬</button>
             <p class="text-[11px] text-center text-brand-muted" data-hi="भुगतान और उपलब्धता की पुष्टि हम सीधे WhatsApp पर करेंगे।">You'll confirm payment &amp; availability directly with us on WhatsApp.</p>
+            </div>
         </div>
     </aside>
 
     <script>
         // Bot check for ordering. Tokens are single-use, so checkout resets the widget after every attempt.
         var turnstileToken = '', turnstileId;
-        function onTurnstileLoad() {
+        function onTurnstileLoad() {   // drawn only once step 2 is on screen
+            if (!window.turnstile || turnstileId !== undefined || !document.getElementById('turnstile-box').offsetParent) return;
             turnstileId = turnstile.render('#turnstile-box', { sitekey: '0x4AAAAAAGsHP1VGD0Vw_kYk', action: 'order', size: 'flexible',
                 callback: t => { turnstileToken = t; }, 'expired-callback': () => { turnstileToken = ''; }, 'error-callback': () => { turnstileToken = ''; } });
         }
@@ -890,6 +891,11 @@
         // Dynamic (JS-made) text in English / Hindi
         const T = {
             addRec:   ['Add', 'जोड़ें'],
+            item:     ['item', 'आइटम'],
+            save:     ['Save {s}', '{s} बचाएँ'],
+            from:     ['· from {s}', '· {s} से'],
+            unlocks:  ['free delivery', 'डिलीवरी मुफ़्त'],
+            pinOk:    ['✓ We deliver here. Free above ₹{n}; below that we confirm the charge on WhatsApp.', '✓ हम यहाँ डिलीवरी करते हैं। ₹{n} से ऊपर मुफ़्त; उससे कम पर शुल्क WhatsApp पर बताएँगे।'],
             added:    ['added to your jhola', 'आपके झोले में जुड़ गया'],
             empty:    ['Your jhola is empty. Add some snacks!', 'आपका झोला ख़ाली है। कुछ स्नैक्स डालिए!'],
             each:     ['each', 'प्रति'],
@@ -929,7 +935,6 @@
         const tr = k => T[k][lang === 'hi' ? 1 : 0];
 
         const sel = { swali: { type: 'Fresh Oil', size: '250gms' }, chakli: { size: '250gms' }, chivda: { size: '250gms' } };
-        const qty = { swali: 1, chakli: 1, chivda: 1 };
         // Cart items: { type:'single', sku, name, variant, paise, qty }  or  { type:'dabba', id, format, items:[...], packs, weight_g, paise }
         let cart = store.get('cart', []).filter(i => i && (i.type === 'single' || i.type === 'dabba'));
 
@@ -961,7 +966,7 @@
             $('chat-fab').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(tr('chatMsg'))}`;
             window.FX && FX.onLang();
             renderAllergy(); renderPromoSave(); window.Extras && Extras.render();
-            updateCartUI();
+            updatePrices(); updateCartUI();
         }
         function renderAllergy() {
             const h = lang === 'hi';
@@ -971,7 +976,26 @@
         document.querySelectorAll('.lang-toggle').forEach(b => b.onclick = () => { lang = lang === 'hi' ? 'en' : 'hi'; store.set('lang', lang); applyLang(); });
 
         function updatePrices() {
-            ['swali', 'chakli', 'chivda'].forEach(p => $(p + '-price').textContent = money(priceOf(p)));
+            ['swali', 'chakli', 'chivda'].forEach(p => {
+                $(p + '-price').textContent = money(priceOf(p));
+                const keep = sel[p].size, small = (sel[p].size = '250gms', priceOf(p));
+                document.querySelectorAll(`.vbtn[data-p="${p}"][data-c="size"]`).forEach(b => {
+                    sel[p].size = b.dataset.v;
+                    const save = small * { '250gms': 1, '500gms': 2, '1kg': 4 }[b.dataset.v] - priceOf(p);
+                    b.innerHTML = b.dataset.v + (save > 0 ? `<small class="block font-normal">${tr('save').replace('{s}', money(save))}</small>` : '');
+                });
+                sel[p].size = keep;
+            });
+            $('hero-from').textContent = tr('from').replace('{s}', money(Math.min(...Object.values(PRICE_PAISE))));
+            syncSteppers();
+        }
+        function syncSteppers() {   // "Add" turns into − n + once this exact pack is in the jhola
+            ['swali', 'chakli', 'chivda'].forEach(p => {
+                const n = cart.find(i => i.type === 'single' && i.sku === skuFor(p))?.qty;
+                document.querySelector(`[data-add="${p}"]`).classList.toggle('hidden', !!n);
+                $(p + '-step').classList.toggle('hidden', !n); $(p + '-step').classList.toggle('flex', !!n);
+                $(p + '-qty').textContent = n || 1;
+            });
         }
 
         /* ---------- Clicks: variant pills, quantity, add to cart, details ---------- */
@@ -987,19 +1011,19 @@
             const q = e.target.closest('[data-qty]');
             if (q) {
                 const p = q.dataset.qty;
-                qty[p] = Math.min(20, Math.max(1, qty[p] + +q.dataset.d));
-                $(p + '-qty').textContent = qty[p];
+                changeQty(cart.findIndex(i => i.type === 'single' && i.sku === skuFor(p)), +q.dataset.d);
+                if ($(p + '-step').classList.contains('hidden')) document.querySelector(`[data-add="${p}"]`).focus();   // stepper just went away
                 return;
             }
             const add = e.target.closest('[data-add]');
             if (add) {
-                const p = add.dataset.add, sku = skuFor(p), n = qty[p];
-                const ex = cart.find(i => i.type === 'single' && i.sku === sku);
-                ex ? ex.qty = Math.min(20, ex.qty + n) : cart.push({ type: 'single', sku, name: NAMES[p], variant: labelOf(p), paise: priceOf(p), qty: n });
-                qty[p] = 1; $(p + '-qty').textContent = 1;
+                const p = add.dataset.add, step = $(p + '-step');
+                cart.push({ type: 'single', sku: skuFor(p), name: NAMES[p], variant: labelOf(p), paise: priceOf(p), qty: 1 });   // Add only shows when this pack is not in the jhola
                 saveCart(); updateCartUI();
-                toast(`${n}x ${NAMES[p]} ${tr('added')}`);
-                window.Jhola ? Jhola.add(add, n) : (window.FX && FX.onAdd(add));
+                step.lastElementChild.focus({ preventScroll: true });
+                step.scrollIntoView({ block: 'nearest', behavior: 'smooth' });   // clear of the checkout bar
+                if (navigator.vibrate) navigator.vibrate(20);
+                window.Jhola ? Jhola.add(step, 1) : (window.FX && FX.onAdd(step));
                 return;
             }
             const rec = e.target.closest('[data-rec]');
@@ -1070,14 +1094,16 @@
             // sticky mobile bar
             $('mbar').classList.toggle('hidden', !count);
             $('mbar').classList.toggle('flex', !!count);
-            $('mbar-info').textContent = `${count} ${tr('items')} • ${money(total)}`;
+            $('mbar-info').textContent = `${count} ${tr(count === 1 ? 'item' : 'items')} • ${money(total)}`;
 
             // free-delivery progress
             const left = Math.ceil((FREE_DELIVERY_ABOVE * 100 - total) / 100);
             $('ship-msg').textContent = !count ? tr('needMore').replace('{n}', FREE_DELIVERY_ABOVE) : (left > 0 ? tr('needMore').replace('{n}', left) : tr('unlocked'));
             $('ship-bar').style.width = Math.min(100, total / (FREE_DELIVERY_ABOVE * 100) * 100) + '%';
 
+            syncSteppers();
             renderShipRecs(count ? left : 0);
+            if (!count) setStep(1);
 
             $('cart-items-container').innerHTML = cart.length ? cart.map((item, idx) => item.type === 'dabba' ? `
                 <div class="bg-white p-4 rounded-xl border border-brand-gold/60 space-y-2" data-dabba="${item.id}">
@@ -1103,11 +1129,11 @@
                     </div>
                     <div class="flex items-center space-x-2">
                         <div class="flex items-center border border-brand-dark/20 rounded-lg overflow-hidden bg-white">
-                            <button onclick="changeQty(${idx}, -1)" aria-label="Decrease" class="w-9 h-9 text-sm font-bold hover:bg-brand-card">−</button>
+                            <button onclick="changeQty(${idx}, -1)" aria-label="Decrease" class="w-11 h-11 text-lg font-bold hover:bg-brand-card">−</button>
                             <span class="px-2 text-xs font-bold">${item.qty}</span>
-                            <button onclick="changeQty(${idx}, 1)" aria-label="Increase" class="w-9 h-9 text-sm font-bold hover:bg-brand-card">+</button>
+                            <button onclick="changeQty(${idx}, 1)" aria-label="Increase" class="w-11 h-11 text-lg font-bold hover:bg-brand-card">+</button>
                         </div>
-                        <button onclick="removeItem(${idx})" aria-label="Remove" class="w-9 h-9 text-brand-muted hover:text-red-600 text-lg leading-none">🗑</button>
+                        <button onclick="removeItem(${idx})" aria-label="Remove" class="w-11 h-11 text-brand-muted hover:text-red-600 text-lg leading-none">🗑</button>
                     </div>
                 </div>`).join('') : `
                 <div class="text-center py-8 text-brand-muted space-y-2">
@@ -1119,19 +1145,19 @@
             const sv = cart.reduce((a, i) => a + (i.type === 'dabba' ? (i.saving_paise || 0) : 0), 0);
             $('cart-saving').classList.toggle('hidden', !(sv > 0)); if (sv > 0) $('cart-saving').textContent = '🎉 ' + tr('savingTotal').replace('{s}', money(sv));
         }
-        // One pack per product: the cheapest that covers the gap, else the biggest. Needs the live catalogue, so sold-out packs never show.
+        // The smallest pack of each snack not in the jhola yet, then the cheapest pack that reaches free delivery. Needs the live catalogue, so sold-out packs never show.
         function renderShipRecs(left) {
-            const box = $('ship-recs'), h = lang === 'hi';
-            const picks = left > 0 ? (window.__cat ? window.__cat.products : []).map(p => {
-                const can = p.variants.filter(v => v.kind === 'single' && v.in_stock && (cart.find(i => i.sku === v.sku)?.qty || 0) < Math.min(20, v.available))
-                    .sort((a, b) => a.price_paise - b.price_paise);
-                const v = can.find(x => x.price_paise >= left * 100) || can.pop();
-                return v && { sku: v.sku, name: (h && p.name_hi) || p.name, variant: [v.type, v.size].filter(Boolean).join(' · '), paise: v.price_paise };
-            }).filter(Boolean) : [];
-            picks.sort((a, b) => (a.paise < left * 100) - (b.paise < left * 100) || a.paise - b.paise);
+            const box = $('ship-recs'), h = lang === 'hi', gap = left * 100;
+            const all = left > 0 ? (window.__cat ? window.__cat.products : []).flatMap(p => p.variants
+                .filter(v => v.kind === 'single' && v.in_stock && (cart.find(i => i.sku === v.sku)?.qty || 0) < Math.min(20, v.available))
+                .map(v => ({ id: p.id, sku: v.sku, name: (h && p.name_hi) || p.name, variant: [v.type, v.size].filter(Boolean).join(' · '), paise: v.price_paise })))
+                .sort((a, b) => a.paise - b.paise) : [];
+            const has = id => cart.some(i => (i.items || [i]).some(x => x.sku.startsWith({ swali: 'SWALI', chakli: 'CHAKLI', chivda: 'CHIWDA' }[id])));
+            const small = ['swali', 'chakli', 'chivda'].filter(id => !has(id)).map(id => all.find(v => v.id === id));
+            const picks = [...new Set([...small, all.find(v => v.paise >= gap)])].filter(Boolean).slice(-3);
             box.classList.toggle('hidden', !picks.length);
             box.innerHTML = picks.map(r => `<div class="flex items-center justify-between gap-3 border-t border-brand-dark/10 pt-2">
-                <p class="text-xs text-brand-dark min-w-0"><span class="font-bold">${r.name}</span><br><span class="text-brand-muted">${r.variant} · ${money(r.paise)}</span></p>
+                <p class="text-xs text-brand-dark min-w-0"><span class="font-bold">${r.name}</span><br><span class="text-brand-muted">${r.variant} · ${money(r.paise)}${r.paise >= gap ? ` · <b>${tr('unlocks')}</b>` : ''}</span></p>
                 <button type="button" data-rec="${r.sku}" data-name="${r.name}" data-variant="${r.variant}" data-paise="${r.paise}" aria-label="${tr('addRec')} ${r.name} ${r.variant}" class="shrink-0 border border-brand-terracotta text-brand-terracotta px-4 min-h-[44px] rounded-full text-xs font-bold hover:bg-brand-terracotta hover:text-white transition">+ ${tr('addRec')}</button>
             </div>`).join('');
         }
@@ -1155,6 +1181,7 @@
             const box = $('cart-error');
             box.innerHTML = msgs.map(m => `<p>${m}</p>`).join('') + (withChat ? `<a class="underline font-bold" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}">${tr('chatDirect')}</a>` : '');
             box.classList.toggle('hidden', !msgs.length);
+            if (msgs.length) $('cart-scroll').scrollTop = 0;
         }
         async function api(path, body) {
             const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -1191,7 +1218,7 @@
             const opening = $('cart-drawer').classList.contains('translate-x-full');
             $('cart-drawer').classList.toggle('translate-x-full');
             $('cart-overlay').classList.toggle('hidden');
-            if (opening) { lastFocus = document.activeElement; setTimeout(() => $('cart-drawer').querySelector('button').focus(), 350); }
+            if (opening) { setStep(1); lastFocus = document.activeElement; setTimeout(() => $('cart-drawer').querySelector('button').focus(), 350); }
             else if (lastFocus && lastFocus.focus) { lastFocus.focus(); lastFocus = null; }
         }
         document.addEventListener('keydown', e => {
@@ -1224,6 +1251,22 @@
             clearTimeout(toast.t); toast.t = setTimeout(() => el.style.opacity = 0, 2200);
         }
 
+        /* ---------- Jhola steps: 1 = snacks and pincode, 2 = details and order ---------- */
+        const PIN_OK = /^4000(0[1-9]|[1-9]\d)$|^40010[0-4]$|^4006(0[1-9]|1[0-5])$/;
+        function setStep(n) { $('cart-drawer').querySelectorAll('[data-step-of]').forEach(el => el.classList.toggle('hidden', +el.dataset.stepOf !== n)); $('cart-scroll').scrollTop = 0; }
+        function checkPin() {
+            const el = $('cust-pin'), pin = el.value.trim(), ok = PIN_OK.test(pin), note = el.nextElementSibling;
+            note.textContent = ok ? tr('pinOk').replace('{n}', FREE_DELIVERY_ABOVE) : tr('errPin');
+            note.classList.toggle('text-red-600', !ok); note.classList.toggle('text-[#245B35]', ok); el.classList.toggle('border-red-500', !ok);
+            return ok;
+        }
+        $('cust-pin').addEventListener('input', e => { if (e.target.value.trim().length === 6) checkPin(); else e.target.nextElementSibling.textContent = ''; });
+        function toDetails() {
+            if (!cart.length) return toast(tr('emptyCart'));
+            if (!checkPin()) return $('cust-pin').focus();
+            setStep(2); $('step-back').focus(); onTurnstileLoad();
+        }
+
         /* ---------- WhatsApp checkout ---------- */
         async function checkoutWhatsApp() {
             if (!cart.length) return toast(tr('emptyCart'));
@@ -1237,9 +1280,9 @@
             const errs = {
                 'cust-name': name.length < 2 ? tr('errName') : '',
                 'cust-phone': /^[6-9]\d{9}$/.test(phone) ? '' : tr('errPhone'),
-                'cust-address': address.length < 8 ? tr('errAddr') : '',
-                'cust-pin': /^4000(0[1-9]|[1-9]\d)$|^40010[0-4]$|^4006(0[1-9]|1[0-5])$/.test(pin) ? '' : tr('errPin')
+                'cust-address': address.length < 8 ? tr('errAddr') : ''
             };
+            if (!checkPin()) { setStep(1); return $('cust-pin').focus(); }
             let bad = false;
             Object.entries(errs).forEach(([id, msg]) => {
                 $(id).nextElementSibling.textContent = msg;
@@ -1269,6 +1312,7 @@
                 } else if (status === 422 && data.fields) {
                     const map = { name: 'cust-name', phone: 'cust-phone', address: 'cust-address', pin: 'cust-pin' };
                     Object.entries(data.fields).forEach(([f, msg]) => { if (map[f]) { $(map[f]).nextElementSibling.textContent = msg; $(map[f]).classList.add('border-red-500'); } });
+                    if (data.fields.pin) setStep(1);
                 } else showCartError([tr(status === 429 ? 'tooMany' : status === 403 ? 'botCheck' : 'netErr')], true);
             } catch (e) { showCartError([tr('netErr')], true); }
             finally { btn.disabled = false; btn.innerHTML = label; turnstileToken = ''; window.turnstile && turnstile.reset(turnstileId); }
@@ -1280,6 +1324,8 @@
         if (saved) { $('cust-name').value = saved.name; $('cust-phone').value = saved.phone; $('cust-address').value = saved.address; $('cust-pin').value = saved.pin; }
         const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
         $('cust-date').min = now.toISOString().slice(0, 10);
+
+        new IntersectionObserver(es => document.body.classList.toggle('shopping', es[0].isIntersecting)).observe($('shop-grid'));
 
         // Scroll-reveal with fail-safe so content is never left hidden
         const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), { threshold: .1 });

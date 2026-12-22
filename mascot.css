@@ -1,6 +1,8 @@
-/* Mathu, the Singhania's mascot: a mathri in a turban. Fixed bottom-left; hidden with prefers-reduced-motion animations off. */
+/* Mathu, the Singhania's mascot: a mathri in a turban. Fixed bottom-left (bottom-right on wide screens); hidden with prefers-reduced-motion animations off. */
 .mathu { position: fixed; left: 10px; bottom: 84px; z-index: 40; width: 74px; }
-@media (min-width: 768px) { .mathu { left: 16px; bottom: 14px; width: 92px; } }
+@media (min-width: 768px) { .mathu { left: auto; right: 16px; bottom: 84px; width: 76px; } }
+/* Never cover an Add button: step aside while the product cards are on screen. */
+.shopping .mathu, .shopping #chat-fab { visibility: hidden; }
 .mathu-btn { display: block; width: 100%; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mathu-btn:focus-visible { outline: 3px solid #B99A58; outline-offset: 4px; border-radius: 50%; }
 .mathu svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -32,3 +34,4 @@
 /* On phones the mascot covered the text and buttons. */
 @media (max-width: 767px) { .mathu { display: none; } }
 @media print { .mathu { display: none; } }
+@media (min-width: 768px) { .mathu-bubble { left: auto; right: 0; } .mathu-bubble::after { left: auto; right: 26px; } }

@@ -41,6 +41,11 @@ async function test(name, fn, { viewport = { width: 1280, height: 900 }, mobile 
 }
 const addOne = async (page, id, n = 1) => { for (let i = 0; i < n; i++) await page.click(`[data-inc="${id}"]`); };
 const dabbaPage = async page => { await page.goto(BASE + '/build-your-dabba/'); await page.waitForSelector('[data-product]'); };
+const fillCheckout = async page => {   // step 1: pincode, step 2: details (bot check stubbed: the local server has no Turnstile secret)
+  await page.fill('#cust-pin', '400097'); await page.click('#next-btn');
+  await page.fill('#cust-name', 'Asha Singhania'); await page.fill('#cust-phone', '9876500000'); await page.fill('#cust-address', '12 MG Road, Malad East');
+  await page.evaluate(() => { turnstileToken = 'test'; });
+};
 const cartOf = page => page.evaluate(() => JSON.parse(localStorage.getItem('singhanias_cart') || '[]'));
 const noHScroll = async (page, url) => { await page.goto(BASE + url); await page.waitForTimeout(900); const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]); assert.ok(w[0] <= w[1], `${url} scrolls horizontally (${w[0]} > ${w[1]})`); };
 
@@ -117,7 +122,7 @@ await test('Full checkout: server creates the order, stock is reserved, cart cle
   for (const id of ['swali', 'chakli', 'chivda']) await addOne(page, id);
   await page.click('#add-btn'); await page.click('#added-go'); await page.waitForSelector('#cart-drawer:not(.translate-x-full)');
   await page.evaluate(() => { window.__opened = null; window.open = u => { window.__opened = u; }; });
-  await page.fill('#cust-name', 'Asha Singhania'); await page.fill('#cust-phone', '9876500000'); await page.fill('#cust-address', '12 MG Road, Malad East'); await page.fill('#cust-pin', '400097');
+  await fillCheckout(page);
   await page.click('#order-btn'); await page.waitForSelector('#pay-modal:not(.hidden)');
   const url = decodeURIComponent(await page.evaluate(() => window.__opened));
   assert.match(url, /^https:\/\/wa\.me\/919320685055\?text=/); assert.match(url, /\*Order No:\* SG-\d{4}-[A-Z0-9]{4}/);
@@ -131,7 +136,7 @@ await test('Price changed after adding to cart: checkout refreshes prices and cr
   for (const id of ['swali', 'chakli', 'chivda']) await addOne(page, id);
   await page.click('#add-btn'); await page.click('#added-go'); await page.waitForSelector('#cart-drawer:not(.translate-x-full)');
   await api('/api/admin/variants/SWALI-R', 'PUT', { price_paise: 14000 }, true);
-  await page.fill('#cust-name', 'Asha Singhania'); await page.fill('#cust-phone', '9876500000'); await page.fill('#cust-address', '12 MG Road, Malad East'); await page.fill('#cust-pin', '400097');
+  await fillCheckout(page);
   const before = (await api('/api/admin/state', 'GET', null, true)).data.orders.length;
   await page.click('#order-btn'); await page.waitForSelector('#cart-error:not(.hidden)');
   assert.match(await page.textContent('#cart-error'), /prices changed/i);
@@ -146,7 +151,7 @@ await test('Single shop items still work and are priced by the server', async pa
   const cart = await cartOf(page); assert.deepEqual([cart[0].type, cart[0].sku, cart[0].paise], ['single', 'SWALI-GHEE-500', 28000]);
   await page.evaluate(() => { window.open = u => { window.__opened = u; }; });
   await page.click('#cart-btn'); await page.waitForTimeout(400);
-  await page.fill('#cust-name', 'Asha Singhania'); await page.fill('#cust-phone', '9876500000'); await page.fill('#cust-address', '12 MG Road, Malad East'); await page.fill('#cust-pin', '400097');
+  await fillCheckout(page);
   await page.click('#order-btn'); await page.waitForSelector('#pay-modal:not(.hidden)');
   assert.match(decodeURIComponent(await page.evaluate(() => window.__opened)), /1x Signature Swali – Pure Desi Ghee · 500gms – ₹280/);
 });
@@ -155,7 +160,7 @@ await test('Server validation errors are shown (cart with a product that just so
   for (const id of ['swali', 'chakli', 'chivda']) await addOne(page, id);
   await page.click('#add-btn'); await page.click('#added-go'); await page.waitForSelector('#cart-drawer:not(.translate-x-full)');
   await api('/api/admin/stock/CHAKLI-R', 'POST', { qty: 0 }, true);
-  await page.fill('#cust-name', 'Asha Singhania'); await page.fill('#cust-phone', '9876500000'); await page.fill('#cust-address', '12 MG Road, Malad East'); await page.fill('#cust-pin', '400097');
+  await fillCheckout(page);
   await page.click('#order-btn'); await page.waitForSelector('#cart-error:not(.hidden)');
   assert.match(await page.textContent('#cart-error'), /sold out/i); assert.equal((await cartOf(page)).length, 1);
 });
@@ -235,25 +240,25 @@ await test('Mascot on a phone: visible, does not cause sideways scroll or cover 
 
 
 /* ---------- Add to Jhola animation ---------- */
-await test('Add to Jhola: tick on the button, snack flies to the bag, bag catches it, button returns', async page => {
+await test('Add to Jhola: snack flies to the bag and the button becomes a quantity stepper', async page => {
   await page.goto(BASE + '/'); await page.waitForTimeout(900);
   await page.evaluate(() => document.querySelector('[data-add="chakli"]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(900);
   await page.click('[data-add="chakli"]');
-  await page.waitForSelector('.jh-token', { timeout: 1500 });
-  assert.match(await page.textContent('[data-add="chakli"]'), /Added/); assert.ok(await page.locator('[data-add="chakli"].jh-done').count());
-  await page.waitForSelector('#cart-btn.jh-catch', { timeout: 2500 });
+  await page.waitForSelector('.jh-token', { timeout: 1500 }); await page.waitForSelector('#cart-btn.jh-catch', { timeout: 2500 });
   assert.equal(await page.locator('.jh-token').count(), 0, 'flying snack is removed after landing');
-  assert.match(await page.textContent('.jh-label'), /\+1/);
-  await page.waitForFunction(() => /Add to Jhola/.test(document.querySelector('[data-add="chakli"]').textContent), null, { timeout: 4000 });
-  assert.equal(await page.locator('[data-add="chakli"].jh-done').count(), 0);
-  assert.equal((await page.textContent('#cart-badge')).trim(), '1');
+  assert.ok(await page.locator('[data-add="chakli"]').isHidden());
+  await page.click('[data-qty="chakli"][data-d="1"]');
+  assert.equal(await page.textContent('#chakli-qty'), '2'); assert.equal((await page.textContent('#cart-badge')).trim(), '2');
+  // the stepper belongs to one pack: another size offers Add again
+  await page.locator('[data-p="chakli"][data-c="size"]:not(.sel)').first().click(); assert.ok(await page.locator('[data-add="chakli"]').isVisible());
+  await page.locator('[data-p="chakli"][data-c="size"]').first().click();
+  for (let i = 0; i < 2; i++) if (await page.locator('#chakli-step').isVisible()) await page.click('[data-qty="chakli"][data-d="-1"]');
 });
-await test('Add to Jhola: tapping twice quickly adds twice and still ends cleanly', async page => {
-  await page.goto(BASE + '/'); await page.waitForTimeout(900);
-  await page.evaluate(() => document.querySelector('[data-add="chivda"]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(900);
-  await page.click('[data-add="chivda"]'); await page.waitForTimeout(150); await page.click('[data-add="chivda"]');
-  await page.waitForFunction(() => /Add to Jhola/.test(document.querySelector('[data-add="chivda"]').textContent), null, { timeout: 5000 });
-  assert.equal((await page.textContent('#cart-badge')).trim(), '2'); assert.equal(await page.locator('.jh-token, .jh-ghost').count(), 0);
+await test('Jhola: a pincode outside Mumbai and Thane cannot reach step 2', async page => {
+  await page.goto(BASE + '/'); await page.waitForTimeout(900); await page.click('[data-add="swali"]'); await page.click('#cart-btn'); await page.waitForTimeout(400);
+  await page.fill('#cust-pin', '302001'); assert.match(await page.textContent('#pin-row .err'), /only in Mumbai and Thane/);
+  await page.click('#next-btn'); assert.ok(await page.locator('#cust-name').isHidden());
+  await page.fill('#cust-pin', '400601'); await page.click('#next-btn'); assert.ok(await page.locator('#cust-name').isVisible());
 });
 await test('Dabba page: the brass dabba hops into the Jhola, then the confirmation appears', async page => {
   await dabbaPage(page); for (const id of ['swali', 'chakli', 'chivda']) await addOne(page, id);
@@ -361,7 +366,7 @@ await test('Tiers: confirmation, cart, order text and the home promo all show th
   assert.match(await page.textContent('[data-dabba]'), /10% Dabba discount applied · You save ₹33\.60/); assert.match(await page.textContent('#cart-saving'), /Dabba savings in your jhola: ₹33\.60/);
   assert.equal((await page.textContent('#cart-total-price')).trim(), '₹302.40');
   await page.evaluate(() => { window.open = u => { window.__opened = u; }; });
-  await page.fill('#cust-name', 'Asha Singhania'); await page.fill('#cust-phone', '9876500000'); await page.fill('#cust-address', '12 MG Road, Malad East'); await page.fill('#cust-pin', '400097');
+  await fillCheckout(page);
   await page.click('#order-btn'); await page.waitForSelector('#pay-modal:not(.hidden)');
   assert.match(decodeURIComponent(await page.evaluate(() => window.__opened)), /₹302\.40 \(10% Dabba discount applied: saves ₹33\.60\)/);
 });
@@ -510,13 +515,6 @@ await test('Kitchen: snack card leans toward the pointer (max 8deg)', async page
   const b = await el.boundingBox(); await page.mouse.move(b.x + b.width * .95, b.y + b.height * .5);
   const t = await el.evaluate(e => e.style.transform); const m = t.match(/rotateY\((-?[\d.]+)deg/);
   assert.ok(m && Math.abs(+m[1]) > 1 && Math.abs(+m[1]) <= 8, 'transform: ' + t);
-});
-await test('Kitchen: Mathu hints a pairing after add, tap scrolls to it', async page => {
-  await page.goto(BASE + '/'); await page.waitForSelector('[data-add="swali"]');
-  await page.click('[data-add="swali"]'); await page.waitForFunction(() => /Chakli/.test(document.querySelector('.m-msg')?.textContent || ''), null, { timeout: 8000 });
-  await page.click('.m-msg'); await page.waitForTimeout(1200);
-  const inView = await page.evaluate(() => { const r = document.querySelector('[data-add="chakli"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
-  assert.ok(inView, 'Chakli button not scrolled into view');
 });
 await test('Kitchen: intro shows once and skips on tap', async (page, ctx) => {
   await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('seen_once')) { sessionStorage.removeItem('singhanias_intro'); sessionStorage.setItem('seen_once', '1'); } } catch (e) {} });

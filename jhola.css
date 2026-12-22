@@ -13,16 +13,4 @@
 .jh-label { position: fixed; z-index: 99; transform: translate(-50%, 0); padding: 3px 10px; border-radius: 999px; background: #641E2B; color: #F5EBDD; font: 700 13px 'Plus Jakarta Sans', sans-serif; box-shadow: 0 6px 14px rgba(0, 0, 0, .25); pointer-events: none; animation: jhLabel 1.05s cubic-bezier(.2, .8, .3, 1) forwards; }
 @keyframes jhLabel { 0% { opacity: 0; transform: translate(-50%, 6px) scale(.7); } 22% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); } 100% { opacity: 0; transform: translate(-50%, -38px) scale(1); } }
 
-/* the shop "Add to Jhola" button turns into a drawn-on tick, then eases back */
-[data-add] { transition: background-color .35s ease, transform .2s, box-shadow .25s; }
-[data-add].jh-done { background-color: #3B7A4B !important; color: #fff !important; }
-.jh-press { animation: jhPress .5s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes jhPress { 0% { transform: scale(.92); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
-.jh-ico { display: inline-flex; align-items: center; gap: .45rem; animation: jhIn .35s ease-out; }
-@keyframes jhIn { from { opacity: 0; transform: translateY(6px); } }
-.jh-tick { width: 20px; height: 20px; }
-.jh-tick circle { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 63; stroke-dashoffset: 63; animation: jhDraw .5s ease-out forwards; }
-.jh-tick path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; animation: jhDraw .35s ease-out .32s forwards; }
-@keyframes jhDraw { to { stroke-dashoffset: 0; } }
-
-@media (prefers-reduced-motion: reduce) { .jh-token, .jh-ghost, .jh-spark { display: none; } .jh-catch, .jh-press { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .jh-token, .jh-ghost, .jh-spark { display: none; } .jh-catch { animation: none; } }

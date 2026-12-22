@@ -1,5 +1,5 @@
 /* Add-to-Jhola animation, shared by the home page and the Dabba page.
-   Jhola.add(button, qty)        shop buttons: tick on the button + snack flies to the Jhola + bag catches it
+   Jhola.add(button, qty)        shop buttons: snack flies to the Jhola + bag catches it
    Jhola.fly({ from, to, src | brass, label })  returns a Promise that resolves when the bag has caught the snack */
 (() => {
   'use strict';
@@ -62,24 +62,11 @@
     });
   }
 
-  function buttonDone(btn) {
-    if (!btn) return;
-    btn.classList.remove('jh-press'); void btn.offsetWidth; btn.classList.add('jh-press');
-    if (!btn.dataset.jhBusy) {
-      btn.dataset.jhBusy = '1'; btn._jhHTML = btn.innerHTML; btn.style.minWidth = btn.offsetWidth + 'px';
-      btn.innerHTML = `<span class="jh-ico"><svg class="jh-tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 8.8"/></svg>${hi() ? 'जुड़ गया' : 'Added'}</span>`;
-      btn.classList.add('jh-done');
-    }
-    clearTimeout(btn._jhT);
-    btn._jhT = setTimeout(() => { btn.classList.remove('jh-done'); btn.innerHTML = btn._jhHTML; btn.style.minWidth = ''; delete btn.dataset.jhBusy; }, 1700);
-  }
-
   function add(btn, n) {
-    buttonDone(btn);
     const card = btn.closest('.reveal'), img = card && card.querySelector('img');
     return fly({ from: btn, to: document.getElementById('cart-btn'), src: img ? (img.currentSrc || img.src) : '', label: '+' + (n || 1) })
       .then(() => { if (window.FX && FX.play) FX.play('chime'); });
   }
 
-  window.Jhola = { add, fly, catchBag, buttonDone };
+  window.Jhola = { add, fly, catchBag };
 })();
